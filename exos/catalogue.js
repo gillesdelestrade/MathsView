@@ -48,6 +48,8 @@ MathsExos.catalogue = [
   /* --- Algèbre (2nde) ------------------------------------------------------ */
   { code: 'double-distributivite', libelle: 'Double distributivité', niveau: '2nde',
     chapitre: 'algebre', prerequis: ['distributivite'] },
+  { code: 'factorisation', libelle: 'Factorisation',        niveau: '2nde',
+    chapitre: 'algebre', prerequis: ['double-distributivite'] },
   { code: 'eq-equivalentes', libelle: 'Équations équivalentes',  niveau: '2nde',
     chapitre: 'algebre', prerequis: ['eq1'] },
   { code: 'eq-produit-nul', libelle: 'Équations produit nul',    niveau: '2nde',
