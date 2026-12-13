@@ -58,6 +58,8 @@ MathsExos.catalogue = [
     chapitre: 'algebre', prerequis: ['eq1'] },
   { code: 'eq-produit-nul', libelle: 'Équations produit nul',    niveau: '2nde',
     chapitre: 'algebre', prerequis: [] },
+  { code: 'eq-carres',    libelle: 'Équations x² = k et a² − b²', niveau: '2nde',
+    chapitre: 'algebre', prerequis: ['factorisation', 'eq-produit-nul'] },
   { code: 'eq-quotient-nul', libelle: 'Équations quotient nul',  niveau: '2nde',
     chapitre: 'algebre', prerequis: ['eq-produit-nul'] },
   { code: 'inequations',  libelle: 'Inéquations du 1er degré',  niveau: '2nde',

@@ -16,8 +16,8 @@ Construit avec [JSXGraph](https://jsxgraph.org) (figures interactives) et
 [MathJax](https://www.mathjax.org) (formules), **tous deux embarqués en local**.
 Aucune installation, aucun build, aucun appel réseau : ça marche hors-ligne.
 
-État actuel : **86 leçons** (dont six de physique-chimie) et **un jeu de repérage**, **81 générateurs d'exercices** couvrant 81 compétences,
-dont **83 leçons mènent directement à un entraînement**.
+État actuel : **87 leçons** (dont six de physique-chimie) et **un jeu de repérage**, **82 générateurs d'exercices** couvrant 82 compétences,
+dont **84 leçons mènent directement à un entraînement**.
 
 ## En images
 
