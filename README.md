@@ -16,8 +16,8 @@ Construit avec [JSXGraph](https://jsxgraph.org) (figures interactives) et
 [MathJax](https://www.mathjax.org) (formules), **tous deux embarqués en local**.
 Aucune installation, aucun build, aucun appel réseau : ça marche hors-ligne.
 
-État actuel : **84 leçons** (dont six de physique-chimie) et **un jeu de repérage**, **79 générateurs d'exercices** couvrant 79 compétences,
-dont **81 leçons mènent directement à un entraînement**.
+État actuel : **86 leçons** (dont six de physique-chimie) et **un jeu de repérage**, **81 générateurs d'exercices** couvrant 81 compétences,
+dont **83 leçons mènent directement à un entraînement**.
 
 ## En images
 
@@ -260,6 +260,31 @@ Une fonction qui ne sait pas résoudre (`x³ − 3x`, qui demanderait Cardan ; `
 ce qui est la bonne pédagogie à ce niveau.
 
 Le format complet est documenté en tête de `js/fonctions-base.js`.
+
+### Les programmes de calcul
+
+Deux leçons de seconde — « Programme de calcul et expression de f(x) » et « Image et
+antécédents par le calcul » — et leurs deux générateurs voient une fonction comme une
+**chaîne d'opérations** : choisir un nombre, prendre l'inverse, prendre l'opposé,
+ajouter 3. Tout ce qu'ils affichent vient de `js/programmes-base.js` :
+
+```js
+var P = MathsProgrammes;
+var ops = [P.op('inverse'), P.op('oppose'), P.op('add', 3)];
+var N = P.noeuds(ops);            // les expressions successives : x, 1/x, −1/x, −1/x + 3
+P.html(N[3]); P.txt(N[3]); P.tex(N[3]);   // la même écriture, en HTML, en texte, en LaTeX
+P.image(ops, P.entier(5));        // { vals, lignes, err } : le calcul exact, étape par étape
+P.antecedents(ops, P.entier(1));  // { niveaux, pas, sols } : la remontée, opération par opération
+P.alea(rnd, { max: 3 });          // un programme au hasard, sans enchaînement bancal
+```
+
+Les **parenthèses** ne sont jamais écrites à la main : chaque morceau rendu dit ce qu'il
+est (somme, produit, fraction, puissance) et s'il commence par un « − », et c'est ce qui
+décide — `2(x + 3)`, `(x + 1)²`, `2 × (−3)`. Les valeurs sont des **fractions exactes** ;
+quand un résultat ne s'écrit pas en fraction, son écriture exacte est gardée (`−√5 − 1`)
+à côté de sa valeur approchée. Défaire un carré rend deux nombres, un seul ou aucun ; un
+inverse nul et une racine négative ne rendent rien : c'est de là que sortent « deux, un
+ou aucun antécédent ».
 
 ---
 
@@ -509,6 +534,7 @@ MathsView/
 │   ├── app.js              moteur des leçons (menu, routage). Ne pas modifier.
 │   ├── fiches.js           la fiche bristol à recopier, sous les leçons qui en ont une
 │   ├── fonctions-base.js   le pool de fonctions de référence
+│   ├── programmes-base.js  les programmes de calcul : expression, image exacte, antécédents
 │   ├── alea.js             aléatoire semé — le seul Math.random() du module
 │   ├── reponse.js          normalisation et comparaison des réponses
 │   ├── exos-base.js        moteur d'exercices (session, paliers, correction)

@@ -18,6 +18,10 @@ MathsExos.catalogue = [
   /* --- Fonctions (2nde), branchées sur js/fonctions-base.js --------------- */
   { code: 'fn-images',    libelle: 'Calculer une image',        niveau: '2nde',
     chapitre: 'fonctions', prerequis: [] },
+  { code: 'fn-programme', libelle: 'Programme de calcul et expression', niveau: '2nde',
+    chapitre: 'fonctions', prerequis: [] },
+  { code: 'fn-antecedents', libelle: 'Image et antécédents par le calcul', niveau: '2nde',
+    chapitre: 'fonctions', prerequis: ['fn-images', 'fn-programme'] },
   { code: 'fn-domaine',   libelle: 'Ensemble de définition',    niveau: '2nde',
     chapitre: 'fonctions', prerequis: ['fn-images'] },
   { code: 'fn-resolution', libelle: 'Équations et inéquations', niveau: '2nde',

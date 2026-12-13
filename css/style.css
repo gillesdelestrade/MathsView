@@ -562,6 +562,13 @@ body {
 .eq-frac .eq-den { padding: 0 .35rem; line-height: 1.15; }
 .eq-approx { font-size: 1.1rem; font-weight: 700; color: var(--ink-soft); }
 
+/* ---------- Programmes de calcul (2nde) : racine, programme écrit, message ---------- */
+.pg-rac { white-space: nowrap; }
+.pg-sous { border-top: .09em solid currentColor; padding: 0 .12em; margin-left: .03em; }
+.pg-prog-fin { font-size: 1.05rem; letter-spacing: 0; white-space: normal; }
+.pg-msg { flex-basis: 100%; color: #b45309; font-size: .88rem; min-height: 1.1rem; }
+.pg-ou { font-size: .7em; font-weight: 600; color: var(--ink-soft); padding: 0 .45em; }
+
 /* la bulle qui « vole » par-dessus le = */
 .eq-ghost {
   position: absolute; z-index: 5; pointer-events: none;
