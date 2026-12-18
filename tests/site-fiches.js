@@ -105,6 +105,7 @@ var console = { log: function () {}, warn: function () {}, error: function (m) {
 var erreursConsole = [];
 load('js/app.js');
 load('js/fiches.js');
+load('js/circuit-atelier.js');   // les fiches des trois leçons de circuits dessinent leurs symboles avec lui
 
 var lecons = [];
 var registerVrai = MathsView.register;

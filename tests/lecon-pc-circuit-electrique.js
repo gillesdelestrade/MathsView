@@ -27,6 +27,7 @@
  *   seulement là.
  */
 load('tests/lecon-pc-grandeurs-decor.js');
+load('js/circuit-atelier.js');
 var err = [];
 function ko(m) { if (err.length < 20 && err.indexOf(m) < 0) err.push(m); }
 var H = monter('lessons/pc/5eme/circuit-electrique.js');
@@ -189,7 +190,7 @@ outil('fil'); pose(C.areteV(2, 2)); pose(C.areteV(2, 4)); pose(C.areteH(3, 2));
 outil('lampe'); tension(4.5); pose(C.areteH(3, 3));
 var st2 = S();
 if (st2.etat[REC] !== 'normal' || st2.etat[C.areteH(3, 3)] !== 'normal' || st2.court) ko('deux lampes en dérivation sur la même pile brillent normalement toutes les deux');
-if (!/2 récepteurs : 2 en fonctionnement normal/.test(bilan())) ko('bilan de la dérivation : ' + bilan());
+if (!/Les 2 récepteurs fonctionnent normalement/.test(bilan())) ko('bilan de la dérivation : ' + bilan());
 if (Math.abs(Math.abs(st2.I[GEN]) - 2 * Math.abs(st2.I[REC])) > 0.01) ko('en dérivation, la pile débite la somme des deux courants');
 // un fil à la place de la seconde lampe : il court-circuite la pile
 outil('gomme'); pose(C.areteH(3, 3)); outil('fil'); pose(C.areteH(3, 3));

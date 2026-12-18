@@ -535,6 +535,7 @@ MathsView/
 │   ├── fiches.js           la fiche bristol à recopier, sous les leçons qui en ont une
 │   ├── fonctions-base.js   le pool de fonctions de référence
 │   ├── programmes-base.js  les programmes de calcul : expression, image exacte, antécédents
+│   ├── circuit-atelier.js  l'atelier de circuits électriques (banque, grille, calcul, électrons), partagé par trois leçons
 │   ├── alea.js             aléatoire semé — le seul Math.random() du module
 │   ├── reponse.js          normalisation et comparaison des réponses
 │   ├── exos-base.js        moteur d'exercices (session, paliers, correction)
