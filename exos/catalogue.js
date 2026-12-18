@@ -214,6 +214,10 @@ MathsExos.catalogue = [
   { code: 'pc-conducteurs-isolants', libelle: 'Conducteurs et isolants', niveau: '5eme',
     chapitre: 'energie', matiere: 'pc', prerequis: ['pc-circuit-electrique'] },
 
+  /* --- Physique-chimie (5ème) : des signaux pour observer et communiquer — la lumière */
+  { code: 'pc-sources-lumiere',    libelle: 'Les sources de lumière',    niveau: '5eme',
+    chapitre: 'signaux', matiere: 'pc', prerequis: [] },
+
   /* --- Physique-chimie (2nde) : constitution de la matière ---------------
      Un chapitre à part ('chimie-2de') : le boss d'un chapitre demande la
      ceinture verte sur TOUTES ses compétences, et un élève de 5ème n'a pas
