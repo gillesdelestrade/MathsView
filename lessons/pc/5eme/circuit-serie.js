@@ -20,6 +20,7 @@ MathsView.register({
   title: 'Le circuit en série',
   level: '5eme',
   matiere: 'pc',
+  exercices: ['pc-circuit-serie'],
   category: 'energie',
   subcategory: 'Circuits électriques',
   theme: 'Une seule boucle : les récepteurs se partagent la tension du générateur, et si l\'un s\'arrête, tous s\'arrêtent',

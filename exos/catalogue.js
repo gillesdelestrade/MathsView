@@ -204,6 +204,14 @@ MathsExos.catalogue = [
   { code: 'pc-masse-volumique', libelle: 'La masse volumique',          niveau: '5eme',
     chapitre: 'chimie', matiere: 'pc', prerequis: ['pc-masse', 'pc-volume'] },
 
+  /* --- Physique-chimie (5ème) : l'énergie et ses conversions — l'électricité */
+  { code: 'pc-circuit-electrique', libelle: 'Le circuit électrique',     niveau: '5eme',
+    chapitre: 'energie', matiere: 'pc', prerequis: [] },
+  { code: 'pc-circuit-serie',      libelle: 'Le circuit en série',       niveau: '5eme',
+    chapitre: 'energie', matiere: 'pc', prerequis: ['pc-circuit-electrique'] },
+  { code: 'pc-circuit-derivation', libelle: 'Le circuit en dérivation',  niveau: '5eme',
+    chapitre: 'energie', matiere: 'pc', prerequis: ['pc-circuit-electrique'] },
+
   /* --- Physique-chimie (2nde) : constitution de la matière ---------------
      Un chapitre à part ('chimie-2de') : le boss d'un chapitre demande la
      ceinture verte sur TOUTES ses compétences, et un élève de 5ème n'a pas

@@ -15,6 +15,7 @@ MathsView.register({
   title: 'Le circuit électrique',
   level: '5eme',
   matiere: 'pc',
+  exercices: ['pc-circuit-electrique'],
   category: 'energie',
   subcategory: 'Circuits électriques',
   theme: 'Générateur, fils, interrupteur, lampe, moteur : apprendre les symboles et construire un circuit qui fonctionne',

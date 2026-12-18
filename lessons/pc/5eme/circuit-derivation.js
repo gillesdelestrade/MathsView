@@ -22,6 +22,7 @@ MathsView.register({
   title: 'Le circuit en dérivation',
   level: '5eme',
   matiere: 'pc',
+  exercices: ['pc-circuit-derivation'],
   category: 'energie',
   subcategory: 'Circuits électriques',
   theme: 'Plusieurs boucles : nœuds, branche principale et branches dérivées — chaque récepteur fonctionne indépendamment des autres',
