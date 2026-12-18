@@ -2403,3 +2403,25 @@ body.fiche-seule .fiche-carte::after {
 .rc-arrow { color: var(--ink-soft); font-weight: 400; }
 .rc-abs { margin: 0 0 .3rem; font-size: .92rem; }
 .rc-note { margin: .2rem 0 0; font-size: .95rem; }
+
+/* ---------- Tableau périodique (leçon « L'atome », physique-chimie 2nde) ---------- */
+.atome-tableau {
+  display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 2px;
+  max-width: 640px; margin: .8rem 0 .4rem;
+}
+.atome-case {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 0; height: 32px; padding: 0; cursor: pointer; color: var(--ink);
+  border: 1px solid rgba(15, 23, 42, .18); border-radius: 4px; font-family: inherit; line-height: 1;
+}
+.atome-case:hover { filter: brightness(.93); }
+.atome-case.active { outline: 2.5px solid var(--ink); outline-offset: -1px; position: relative; z-index: 1; font-weight: 800; }
+.atome-case-z { font-size: 8px; color: #475569; font-variant-numeric: tabular-nums; }
+.atome-case-sym { font-size: clamp(9px, 2.1vw, 13px); font-weight: 700; margin-top: 1px; }
+.atome-renvoi {
+  display: flex; align-items: center; justify-content: center; height: 32px;
+  font-size: 7px; color: #475569; border: 1px dashed rgba(15, 23, 42, .25); border-radius: 4px;
+}
+.atome-intervalle { height: 6px; }
+.atome-legende { display: flex; flex-wrap: wrap; gap: .15rem .8rem; max-width: 640px; margin: 0 0 .8rem; font-size: .74rem; color: var(--ink-soft); }
+.atome-legende i { display: inline-block; width: .75rem; height: .75rem; margin-right: .3rem; vertical-align: -1px; border: 1px solid rgba(15, 23, 42, .18); border-radius: 3px; }
