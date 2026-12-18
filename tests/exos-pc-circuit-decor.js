@@ -23,7 +23,8 @@ function texte(s) { return s.replace(/<svg[\s\S]*<\/svg>/, '').replace(/<[^>]+>/
 function nombres(s, unite) { var re = new RegExp('(\\d+(?:,\\d+)?) ' + unite, 'g'), m, out = []; while ((m = re.exec(s))) out.push(+m[1].replace(',', '.')); return out; }
 
 function formeDe(inner) {
-  if (/<polygon/.test(inner)) return 'del';
+  if (/<polygon/.test(inner)) return (inner.match(/<line/g) || []).length > 1 ? 'del' : 'diode';   // la DEL a ses deux flèches
+  if (/class="objet"/.test(inner)) return 'objet';
   if (/class="res"/.test(inner)) return 'res';
   if (/class="levier"/.test(inner)) return 'int';
   if (/class="borne-plus"/.test(inner)) return 'gen';
@@ -53,7 +54,7 @@ function lireSchema(enonce) {
   f.dipoles.forEach(function (d) { if (d.grille && svg.indexOf(d.nom + ' (grillée)') < 0) ko('une lampe grillée doit être signalée sur le schéma'); });
   return f;
 }
-function passeDipole(d) { return d.t === 'int' ? d.ferme : d.t === 'del' ? d.rot === d.courant && !d.grille : !d.grille; }
+function passeDipole(d) { return d.t === 'int' ? d.ferme : d.t === 'del' || d.t === 'diode' ? d.rot === d.courant && !d.grille : !d.grille; }
 function passePlace(f, place) { return f.dipoles.filter(function (d) { return d.place === place; }).every(passeDipole); }
 function branchesDe(f) { var b = {}; f.dipoles.forEach(function (d) { if (/^b\d/.test(d.place)) b[d.place] = 1; }); return Object.keys(b).sort(); }
 // le dipôle nommé est-il parcouru par le courant ?

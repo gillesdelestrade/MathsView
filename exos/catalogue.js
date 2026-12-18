@@ -211,6 +211,8 @@ MathsExos.catalogue = [
     chapitre: 'energie', matiere: 'pc', prerequis: ['pc-circuit-electrique'] },
   { code: 'pc-circuit-derivation', libelle: 'Le circuit en dérivation',  niveau: '5eme',
     chapitre: 'energie', matiere: 'pc', prerequis: ['pc-circuit-electrique'] },
+  { code: 'pc-conducteurs-isolants', libelle: 'Conducteurs et isolants', niveau: '5eme',
+    chapitre: 'energie', matiere: 'pc', prerequis: ['pc-circuit-electrique'] },
 
   /* --- Physique-chimie (2nde) : constitution de la matière ---------------
      Un chapitre à part ('chimie-2de') : le boss d'un chapitre demande la

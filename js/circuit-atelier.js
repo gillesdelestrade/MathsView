@@ -81,11 +81,11 @@
       S(L.sym, -14, -6, 14, -6); S(L.sym, 14, -6, 14, 6); S(L.sym, 14, 6, -14, 6); S(L.sym, -14, 6, -14, -6);
       return;
     }
-    if (c.t === 'del') {                                   // DEL : un triangle (sens passant) contre une barre, deux flèches de lumière
+    if (c.t === 'del' || c.t === 'diode') {                // DEL : un triangle (sens passant) contre une barre, deux flèches de lumière ; la diode, sans les flèches
       var o = c.pol, ld = c.casse ? L.gris : L.sym;
       S(L.fil, -h, 0, -9, 0); S(L.fil, 9, 0, h, 0);
       S(ld, -9 * o, -9, -9 * o, 9); S(ld, -9 * o, 9, 9 * o, 0); S(ld, 9 * o, 0, -9 * o, -9); S(ld, 9 * o, -9, 9 * o, 9);
-      [-3, 5].forEach(function (s0) {
+      if (c.t === 'del') [-3, 5].forEach(function (s0) {
         S(ld, s0 * o, 12, (s0 + 6) * o, 20); S(ld, (s0 + 6) * o, 20, (s0 + 2.5) * o, 19.3); S(ld, (s0 + 6) * o, 20, (s0 + 5.3) * o, 16.5);
       });
       return;
