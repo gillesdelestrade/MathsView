@@ -26,6 +26,7 @@ MathsView.register({
   title: 'Le système Soleil – Terre – Lune',
   level: '5eme',
   matiere: 'pc',
+  exercices: ['pc-soleil-terre-lune'],
   category: 'signaux',
   subcategory: 'La lumière',
   theme: 'Tailles et distances à l\'échelle, par reculs successifs ; puis une année : la Terre autour du Soleil, la Lune autour de la Terre',
