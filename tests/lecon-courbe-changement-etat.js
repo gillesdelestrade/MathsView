@@ -31,6 +31,13 @@ if (avertissements.length) ko('le moteur se plaint de la déclaration : ' + aver
 if (H.erreurSetup) ko('setup() plante : ' + H.erreurSetup);
 if (!L.fiche || L.fiche.figures.length !== 2) ko('la fiche bristol doit avoir deux figures : on chauffe, on refroidit');
 
+/* La notice « comment lire ce graphique » : toujours là, et elle dit les trois sens de lecture. */
+var notice = H.parClasse('courbe-notice')[0], texteNotice = notice ? notice.innerHTML.replace(/<[^>]+>/g, '') : '';
+if (!notice) ko('la notice « Comment lire ce graphique ? » manque');
+[/abscisses.*droite.*temps avance/, /ordonnées.*haut.*température augmente/, /bas.*température diminue/, /évolution de la température en fonction du temps/].forEach(function (re) {
+  if (!re.test(texteNotice)) ko('la notice doit dire : ' + re.source);
+});
+
 /* Les relevés du contrôle : la température toutes les 2 minutes. */
 var RELEVES = {
   'On chauffe': { T: [-20, 0, 0, 0, 20, 40, 60, 80, 100, 100, 100, 100, 120], sens: 1, paliers: { 0: 'fusion', 100: 'ébullition' },

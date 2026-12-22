@@ -41,7 +41,11 @@ MathsView.register({
     '(chronomètre, en minutes) et la <strong>température</strong> (thermomètre, en °C). On range les mesures dans un ' +
     'tableau. Sur le graphique, le temps est en <strong>abscisse</strong> (axe horizontal), la température en ' +
     '<strong>ordonnée</strong> (axe vertical) ; chaque colonne du tableau donne une croix ; on relie les croix à la règle.</li>' +
-    '<li><strong>Lire le graphique.</strong> On part d\'un instant sur l\'axe du temps, on monte jusqu\'à la courbe, puis on ' +
+    '<li><strong>Comment on lit un graphique.</strong> Sur l\'axe des <strong>abscisses</strong>, quand on va vers la ' +
+    'droite, le <strong>temps avance</strong>. Sur l\'axe des <strong>ordonnées</strong>, quand on va vers le haut, la ' +
+    '<strong>température augmente</strong> ; quand on va vers le bas, elle <strong>diminue</strong>. Le graphique décrit ' +
+    'donc l\'<strong>évolution de la température en fonction du temps</strong>.</li>' +
+    '<li><strong>Lire une valeur.</strong> On part d\'un instant sur l\'axe du temps, on monte jusqu\'à la courbe, puis on ' +
     'va lire la température sur l\'axe vertical. La courbe <strong>monte</strong> : la température augmente (on chauffe). ' +
     'Elle <strong>descend</strong> : la température diminue (on refroidit).</li>' +
     '<li><strong>Le palier.</strong> Un morceau <strong>horizontal</strong> : le temps passe, la température ne change pas. ' +
@@ -71,10 +75,11 @@ MathsView.register({
       boundingbox: [-4.4, 150, 26.5, -62],
       keepaspectratio: false,
       largeur: 50, hauteur: 30,
-      dessine: function (board) { MathsView.courbeEauFiche(board, [[0, 120], [2, 100], [8, 100], [18, 0], [22, 0], [24, -20]], [['vapeur', 3, 138, 'left'], ['liquéfaction', 5, 114, 'middle', 1], ['liquide', 14.2, 62, 'left'], ['solidification', 18.4, 14, 'left', 1], ['glace', 23.3, -27, 'right']], '#1d4ed8'); }
+      dessine: function (board) { MathsView.courbeEauFiche(board, [[0, 120], [2, 100], [8, 100], [18, 0], [22, 0], [24, -20]], [['vapeur', 0.8, 84, 'left'], ['liquéfaction', 5, 114, 'middle', 1], ['liquide', 14.2, 62, 'left'], ['solidification', 18.4, 14, 'left', 1], ['glace', 23.3, -27, 'right']], '#1d4ed8'); }
     }],
     points: [
-      'Graphique : le <b>temps</b> (min) en abscisse, la <b>température</b> (°C) en ordonnée. Une mesure = une croix ; on relie les croix.',
+      '<b>Abscisse</b> : le temps — vers la droite, il <b>avance</b>. <b>Ordonnée</b> : la température — vers le haut elle <b>augmente</b>, vers le bas elle <b>diminue</b>.',
+      'Le graphique décrit l\'évolution de la <b>température en fonction du temps</b>. Une mesure = une croix ; on relie les croix.',
       'La courbe <b>monte</b> : on chauffe. Elle <b>descend</b> : on refroidit.',
       '<b>Palier</b> = morceau horizontal : la température ne change pas, l\'eau <b>change d\'état</b> (deux états ensemble).',
       'On chauffe : palier à <b>0 °C</b> (fusion), palier à <b>100 °C</b> (ébullition).',
@@ -420,6 +425,18 @@ MathsView.register({
       { type: 'button', id: 'reset', label: '↺ Réinitialiser', onClick: function () { anim.cancel(); marquer(); raz(); } }
     ]);
     anim = mv.createAnimator();
+    // La notice : comment on lit un graphique. Toujours affichée, au-dessus du panneau.
+    var notice = document.createElement('div');
+    notice.className = 'courbe-notice';
+    notice.style.cssText = 'margin:.8rem 0;padding:.7rem 1rem;border-left:4px solid #7c3aed;background:#f5f3ff;border-radius:.5rem;line-height:1.5';
+    notice.innerHTML =
+      '<div style="font-weight:700;color:#5b21b6;margin-bottom:.3rem">Comment lire ce graphique ?</div>' +
+      '<div><b>→ Axe des abscisses</b> (horizontal) : quand on va vers la <b>droite</b>, le <b>temps avance</b>.</div>' +
+      '<div><b>↑ Axe des ordonnées</b> (vertical) : quand on va vers le <b>haut</b>, la <b>température augmente</b> ; ' +
+      '<b>↓</b> quand on va vers le <b>bas</b>, la <b>température diminue</b>.</div>' +
+      '<div style="margin-top:.3rem">Le graphique décrit donc <b>l\'évolution de la température en fonction du temps</b> : on le lit de gauche à droite, ' +
+      'comme une histoire. La courbe monte : la température augmente. Elle descend : la température diminue. Elle reste à plat : la température ne change pas.</div>';
+    mv.extras.appendChild(notice);
     mv.extras.appendChild(panel);
 
     lancer();   // charge les étapes : en pas à pas, la figure attend le premier « Suivante »
