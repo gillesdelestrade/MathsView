@@ -1,6 +1,6 @@
 # MathsView
 
-Un site pour **apprendre les mathématiques du collège et du lycée en les voyant**.
+Un site pour **apprendre les mathématiques et la physique-chimie du collège et du lycée en les voyant**.
 
 Trois choses, dans cet ordre :
 
@@ -16,8 +16,8 @@ Construit avec [JSXGraph](https://jsxgraph.org) (figures interactives) et
 [MathJax](https://www.mathjax.org) (formules), **tous deux embarqués en local**.
 Aucune installation, aucun build, aucun appel réseau : ça marche hors-ligne.
 
-État actuel : **87 leçons** (dont six de physique-chimie) et **un jeu de repérage**, **82 générateurs d'exercices** couvrant 82 compétences,
-dont **84 leçons mènent directement à un entraînement**.
+État actuel : **98 leçons** (dont 17 de physique-chimie) et **un jeu de repérage**, **90 générateurs d'exercices** couvrant 90 compétences,
+dont **93 leçons mènent directement à un entraînement**.
 
 ## En images
 
@@ -26,7 +26,8 @@ L'accueil : les leçons rangées par matière, par niveau et par domaine.
 ![L'accueil de MathsView : le menu des leçons et les cartes par niveau](docs/captures/accueil.png)
 
 Chaque leçon est une figure qui se manipule ou une animation qui se déroule pas à pas —
-ici en seconde, en quatrième et en physique-chimie de cinquième.
+ici en seconde, en quatrième et en physique-chimie de cinquième. Les circuits électriques et
+les phases de la Lune ont leurs captures un peu plus bas.
 
 | | |
 |---|---|
@@ -36,6 +37,36 @@ ici en seconde, en quatrième et en physique-chimie de cinquième.
 | **Équations produit nul** (2nde) — une colonne par facteur ; un seul facteur nul suffit. | **Équations quotient nul** (2nde) — dénominateur non nul d'abord, puis numérateur nul. |
 | ![Théorème de Pythagore : les carrés construits sur les côtés](docs/captures/pythagore.png) | ![La masse volumique : le triangle des formules](docs/captures/masse-volumique.png) |
 | **Théorème de Pythagore** (4ème) — les deux petits carrés se versent dans le grand. | **La masse volumique** (5ème, physique-chimie) — le triangle des formules. |
+
+### La physique-chimie : les circuits électriques
+
+Un **atelier de circuits** partagé par trois leçons : on pose fils, générateur, lampes,
+moteur, DEL et résistance sur une grille, les électrons se mettent à circuler et le panneau
+dit ce qui se passe — série ou dérivation, tension partagée ou non, lampe grillée.
+La leçon « Conducteurs et isolants » glisse quatorze objets entre les pinces d'un
+circuit-test, dont le **câble électrique** : du cuivre au centre pour conduire le courant,
+une gaine de plastique autour pour pouvoir le toucher sans danger.
+
+| | |
+|---|---|
+| ![Le circuit en série : deux lampes sur une seule boucle](docs/captures/circuit-serie.png) | ![Le circuit en dérivation : deux lampes, chacune dans sa branche](docs/captures/circuit-derivation.png) |
+| **Le circuit en série** (5ème) — une seule boucle : les deux lampes se partagent la tension et brillent faiblement. | **Le circuit en dérivation** (5ème) — deux nœuds, deux branches : chaque lampe brille normalement. |
+| ![Conducteurs et isolants : un câble électrique entre les pinces du circuit-test](docs/captures/conducteurs-isolants.png) | |
+| **Conducteurs et isolants** (5ème) — pinces sur le cuivre, la lampe brille ; sur la gaine, elle reste éteinte. | |
+
+### La physique-chimie : les phases de la Lune
+
+Une même figure pour tout expliquer par les **positions du Soleil, de la Terre et de la
+Lune** : à gauche le schéma, à droite ce qu'on voit dans le ciel. Quatre volets — les huit
+phases, pourquoi ce n'est pas l'ombre de la Terre, les éclipses, et les 29 jours ½ d'une
+pleine lune à la suivante.
+
+| | |
+|---|---|
+| ![Les phases de la Lune : le premier quartier, vu de dessus et vu depuis la Terre](docs/captures/phases-lune.png) | ![Les phases de la Lune : une éclipse de Lune, vue de profil](docs/captures/phases-lune-eclipse.png) |
+| **Les huit phases** — la Lune est toujours à moitié éclairée ; au premier quartier, on en voit un demi-disque. | **Les éclipses** — Soleil, Terre et Lune alignés : la Lune entre dans l'ombre de la Terre. |
+| ![Les phases de la Lune : après 27 jours ⅓, un tour complet mais pas encore la nouvelle lune](docs/captures/phases-lune-lunaison.png) | |
+| **29 jours ½** — après un tour complet (27 jours ⅓), la Terre a avancé : ce n'est pas encore la nouvelle lune. | |
 
 Un **jeu de repérage** prolonge les leçons sur les droites remarquables du triangle :
 trois amis sont en A, B et C sur un plan d'un quartier de Marseille, et il faut placer
