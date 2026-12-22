@@ -201,6 +201,8 @@ MathsExos.catalogue = [
     chapitre: 'chimie', matiere: 'pc', prerequis: [] },
   { code: 'pc-volume',    libelle: 'Le volume et ses unités',           niveau: '5eme',
     chapitre: 'chimie', matiere: 'pc', prerequis: [] },
+  { code: 'pc-masse-ou-volume', libelle: 'Masse ou volume ?',           niveau: '5eme',
+    chapitre: 'chimie', matiere: 'pc', prerequis: ['pc-masse', 'pc-volume'] },
   { code: 'pc-masse-volumique', libelle: 'La masse volumique',          niveau: '5eme',
     chapitre: 'chimie', matiere: 'pc', prerequis: ['pc-masse', 'pc-volume'] },
 
