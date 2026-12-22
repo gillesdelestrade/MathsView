@@ -8,6 +8,10 @@
  *   faiblement, le reste isolant). Le tableau complet affiche le bilan.
  *   Les électrons vont de la borne − vers la borne + et ne sont jamais
  *   dessinés dans l'eau salée.
+ *   Le câble électrique — pinces sur le cuivre dénudé la lampe brille, pinces
+ *   sur la gaine elle reste éteinte ; la gaine dessinée s'arrête avant les
+ *   pinces dans le premier cas, les recouvre dans le second ; le panneau dit
+ *   pourquoi : le cuivre conduit, la gaine isole, on peut toucher sans danger.
  *   L'interrupteur — ouvert il arrête le courant, fermé il le laisse passer ;
  *   un clic sur lui ou le bouton le fait basculer, un clic ailleurs non.
  *   La diode — passante puis bloquante quand on la retourne, avec son anneau
@@ -35,7 +39,7 @@ var ATTENDU = { 'Fil de cuivre': ['bon', 'Cuivre'], 'Clou en fer': ['bon', 'Fer'
                 'Règle en plastique': ['non', 'Plastique'], 'Tige de verre': ['non', 'Verre'], 'Bâtonnet en bois': ['non', 'Bois sec'], 'Bande de papier': ['non', 'Papier'],
                 'Air (rien)': ['non', 'Air'], 'Eau distillée': ['non', 'Eau distillée'] };
 
-if (puces.length !== 13) ko('treize objets attendus : onze matières, l\'interrupteur et la diode');
+if (puces.length !== 14) ko('quatorze objets attendus : onze matières, le câble, l\'interrupteur et la diode');
 if (!/Choisis un objet/.test(bilan()) || vus('lueur').length || vus('electron').length) ko('au départ : rien entre les pinces, lampe éteinte');
 if (!/Il te reste 11 objets/.test(panneau())) ko('au départ : onze objets à tester');
 
@@ -72,6 +76,33 @@ puce('Eau salée').onclick();
 for (var i = 0; i < 300; i++) { tic(); if (vus('electron').some(function (o) { return Math.abs(o.Y() - C.zone[1]) < 1e-6 && o.X() > 262 && o.X() < 378; })) { ko('des électrons sont dessinés dans l\'eau salée'); break; } }
 if (!vus('electron').length) ko('eau salée : des électrons doivent circuler dans les fils');
 
+/* --- Le câble électrique ------------------------------------------------------ */
+var PINCES = [235, 405];
+function etendue(r) { var o = role(r)[0], xs = o.dataX.filter(function (x) { return !isNaN(x); }); return xs.length ? [Math.min.apply(null, xs), Math.max.apply(null, xs)] : null; }
+if (/on peut toucher le câble sans danger/.test(panneau())) ko('le panneau ne doit expliquer le câble qu\'une fois essayé');
+if (!/Essaie aussi le câble électrique/.test(panneau())) ko('le panneau doit inviter à essayer le câble');
+puce('Câble électrique').onclick(); tic(2);
+if (C.passage() !== 'bon' || vus('lueur').length !== 1 || !vus('electron').length || !/Pinces sur le cuivre : .* la lampe brille/.test(bilan())) ko('câble, pinces sur le cuivre : le courant passe, la lampe brille');
+var g = etendue('gaine'), a = etendue('ame');
+if (!a || a[0] > PINCES[0] || a[1] < PINCES[1]) ko('le cuivre du câble doit aller d\'une pince à l\'autre');
+if (!g || !(g[0] > PINCES[0] + 10 && g[1] < PINCES[1] - 10)) ko('pinces sur le cuivre : la gaine doit s\'arrêter avant les pinces (bouts dénudés)');
+if (role('lueur')[0].visProp.size !== fort) ko('par le cuivre du câble, la lampe brille autant qu\'avec le fil de cuivre');
+C.clic(C.zone[0], C.zone[1]); tic(2);
+if (C.passage() !== 'non' || vus('lueur').length || vus('electron').length || !/Pinces sur la gaine : le plastique arrête le courant, la lampe reste éteinte/.test(bilan())) ko('câble, pinces sur la gaine : le plastique arrête le courant');
+g = etendue('gaine');
+if (!(g[0] <= PINCES[0] && g[1] >= PINCES[1])) ko('pinces sur la gaine : la gaine doit recouvrir le câble jusqu\'aux pinces');
+C.clic(40, 440);
+if (C.passage() !== 'non') ko('un clic ailleurs ne doit pas déplacer les pinces');
+H.controle('cable').onClick();
+if (C.passage() !== 'bon') ko('le bouton remet les pinces sur le cuivre');
+[/Au centre, du cuivre/, /conducteur, le courant y passe/, /gaine de plastique de couleur/, /isolant/, /on peut toucher le câble sans danger/, /En ce moment : pinces sur le cuivre/].forEach(function (re) {
+  if (!re.test(panneau())) ko('le panneau doit expliquer le câble : ' + re.source);
+});
+if (!/Il te reste|Bilan\./.test(panneau()) || colonnes().join(' ').indexOf('âble') >= 0) ko('le câble n\'est pas une matière : il ne se range pas dans le tableau');
+puce('Fil de cuivre').onclick(); H.controle('cable').onClick();
+if (C.etat().objet !== 'cable' || C.passage() !== 'bon') ko('le bouton « câble » amène d\'abord le câble, pinces sur le cuivre');
+if (role('sens').filter(vu).length) ko('le câble n\'a pas de symbole : pas d\'étiquette « ouvert / fermé »');
+
 /* --- L'interrupteur ----------------------------------------------------------- */
 puce('Interrupteur').onclick();
 if (C.passage() !== 'non' || vus('lueur').length || !/ouvert : de l'air/.test(bilan()) || strip(role('sens')[0].plaintext) !== 'ouvert') ko('interrupteur ouvert au départ : le courant ne passe pas');
@@ -102,10 +133,10 @@ if (C.etat().objet !== 'diode' || C.passage() !== 'bon') ko('le bouton « diode 
 
 /* --- Vider ---------------------------------------------------------------------- */
 H.controle('vider').onClick();
-if (!/Il te reste 11 objets/.test(panneau()) || !/Choisis un objet/.test(bilan()) || vus('lueur').length || vus('electron').length) ko('« Vider le tableau » doit tout remettre à zéro');
+if (!/Il te reste 11 objets/.test(panneau()) || !/Choisis un objet/.test(bilan()) || vus('lueur').length || vus('electron').length || !/Essaie aussi le câble/.test(panneau())) ko('« Vider le tableau » doit tout remettre à zéro');
 
 H.sain('leçon', ko);
 if (erreursConsole.length) ko('console.error : ' + erreursConsole[0]);
 
 if (err.length) { print('ÉCHEC'); err.forEach(function (e) { print('  ' + e); }); }
-else print('Conducteurs et isolants : 11 matières triées (lampe, électrons, phrase, tableau), électrons de − vers + et jamais dans l\'eau salée, interrupteur ouvert/fermé, diode passante/bloquante.');
+else print('Conducteurs et isolants : 11 matières triées (lampe, électrons, phrase, tableau), électrons de − vers + et jamais dans l\'eau salée, câble (cuivre : la lampe brille ; gaine : éteinte), interrupteur ouvert/fermé, diode passante/bloquante.');

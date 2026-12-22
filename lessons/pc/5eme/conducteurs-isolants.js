@@ -10,6 +10,11 @@
  * plastique, verre, bois, papier, air, eau distillée) : chaque essai remplit
  * le tableau « conducteurs / isolants » sous la figure.
  *
+ * Le CÂBLE ÉLECTRIQUE réunit les deux : du cuivre (conducteur) au centre, une
+ * gaine de plastique de couleur (isolant) autour. Pinces sur le cuivre dénudé,
+ * la lampe brille ; pinces sur la gaine, elle reste éteinte — voilà pourquoi
+ * on peut tenir un câble sans danger.
+ *
  * Et deux cas particuliers, qui ne sont ni l'un ni l'autre une fois pour
  * toutes :
  *   - l'INTERRUPTEUR : fermé, ses lames de métal se touchent, il se comporte
@@ -21,7 +26,8 @@
  *
  * Les symboles viennent de js/circuit-atelier.js (MathsCircuit.trace). La
  * figure est mise en page en pixels (640 × 480) ; tout le dessin découle de
- * l'ÉTAT (l'objet, l'interrupteur, le sens de la diode, l'horloge) que
+ * l'ÉTAT (l'objet, l'interrupteur, le sens de la diode, la place des pinces
+ * sur le câble, l'horloge) que
  * refresh() traduit en tracés et en attributs AVANT board.update().
  */
 MathsView.register({
@@ -38,6 +44,8 @@ MathsView.register({
     'l\'<strong>arrêtent</strong> : ce sont des <strong>isolants</strong>.' +
     '<br><strong>Teste.</strong> Choisis un objet : il vient se placer entre les deux pinces du circuit-test. Si la ' +
     '<strong>lampe témoin</strong> brille, le courant passe. Essaie les onze objets et regarde ton tableau se remplir.' +
+    '<br><strong>Le câble électrique.</strong> Du cuivre au centre, une gaine de plastique de couleur autour : place les ' +
+    'pinces sur le cuivre, puis sur la gaine, et tu sauras pourquoi on le fabrique ainsi.' +
     '<br><strong>Deux cas particuliers.</strong> L\'<strong>interrupteur</strong> et la <strong>diode</strong> ne se laissent ' +
     'pas ranger dans une colonne : clique dessus (ou sur les boutons) pour ouvrir et fermer l\'un, retourner l\'autre.',
   notes:
@@ -45,8 +53,12 @@ MathsView.register({
     '<li><strong>Un conducteur</strong> laisse passer le courant électrique ; <strong>un isolant</strong> ne le laisse pas passer.</li>' +
     '<li><strong>Tous les métaux sont conducteurs</strong> : cuivre, fer, aluminium, or, argent… Le <strong>graphite</strong> ' +
     '(la mine de crayon) l\'est aussi, alors que ce n\'est pas un métal.</li>' +
-    '<li><strong>Le plastique, le verre, le bois sec, le papier et l\'air sont des isolants.</strong> C\'est pourquoi les fils ' +
-    'électriques sont en cuivre, dans une gaine de plastique.</li>' +
+    '<li><strong>Le plastique, le verre, le bois sec, le papier et l\'air sont des isolants.</strong></li>' +
+    '<li><strong>Pourquoi les câbles électriques sont en cuivre, dans une gaine de plastique de couleur.</strong> Le ' +
+    '<strong>cuivre</strong>, au centre, est un très bon conducteur : le courant passe comme on l\'espère. La ' +
+    '<strong>gaine de plastique</strong>, autour, est un isolant : le courant reste dans le cuivre, on peut toucher le ' +
+    'câble sans danger, et deux fils qui se touchent ne se mélangent pas. La <strong>couleur</strong> sert à reconnaître ' +
+    'les fils. Attention : si la gaine est abîmée et que le cuivre apparaît, le câble devient dangereux.</li>' +
     '<li><strong>L\'eau salée conduit le courant</strong> (moins bien qu\'un métal) ; l\'eau distillée, presque pas. ' +
     '<strong>Le corps humain</strong>, qui contient de l\'eau salée, est conducteur : on ne touche jamais une prise ou un ' +
     'appareil électrique avec les mains mouillées.</li>' +
@@ -89,16 +101,29 @@ MathsView.register({
         t(X1 + 14, 128, '+', { fontSize: 11, color: ENCRE }); t(X1 + 14, 97, '−', { fontSize: 11, color: ENCRE });
         t(160, Y2 + 26, 'lampe témoin'); t(160, Y1 - 22, 'objet à tester');
       }
+    }, {
+      legende: 'Le câble : le cuivre conduit, la gaine isole.',
+      boundingbox: [0, 66, 320, 0],
+      keepaspectratio: false,
+      largeur: 66, hauteur: 14,
+      dessine: function (board) {
+        function boite(x1, y1, x2, y2, fond, bord) { board.create('curve', [[x1, x2, x2, x1, x1], [y1, y1, y2, y2, y1]], { strokeColor: bord, strokeWidth: 1.2, fillColor: fond, fillOpacity: 1, fixed: true, highlight: false }); }
+        boite(30, 28, 290, 38, '#c2703d', '#8a4a22');
+        boite(85, 20, 235, 46, '#2563eb', '#1e3a8a');
+        board.create('text', [160, 57, 'gaine de plastique : isolant'], { anchorX: 'middle', anchorY: 'middle', fontSize: 7, color: '#1e3a8a', cssStyle: 'font-weight:700', fixed: true, highlight: false });
+        board.create('text', [160, 9, 'cuivre, au centre : conducteur'], { anchorX: 'middle', anchorY: 'middle', fontSize: 7, color: '#8a4a22', cssStyle: 'font-weight:700', fixed: true, highlight: false });
+      }
     }],
     points: [
       'Un <b>conducteur</b> laisse passer le courant ; un <b>isolant</b> ne le laisse pas passer.',
       '<b>Conducteurs</b> : tous les métaux (cuivre, fer, aluminium…), le graphite, l\'eau salée.',
       '<b>Isolants</b> : plastique, verre, bois sec, papier, air, eau distillée.',
+      '<b>Câble électrique</b> : du <b>cuivre</b> au centre (conducteur : le courant passe), une <b>gaine de plastique</b> de couleur autour (isolant : on peut le toucher sans danger).',
       '<b>Interrupteur</b> fermé : comme un conducteur. Ouvert : comme un isolant (de l\'air sépare ses lames).',
       '<b>Diode</b> : sens passant (la pointe du triangle suit le courant), comme un interrupteur fermé ; sens bloquant, comme un interrupteur ouvert.'
     ],
     exemples: [
-      'Un fil électrique : du cuivre (conducteur) dans une gaine de plastique (isolant).',
+      'Un câble dont la gaine est abîmée laisse voir le cuivre : il devient dangereux.',
       'Le corps humain est conducteur : jamais d\'appareil électrique avec les mains mouillées.'
     ]
   },
@@ -123,6 +148,7 @@ MathsView.register({
       { cle: 'eau-salee', puce: 'Eau salée', nom: 'de l\'eau salée', matiere: 'l\'eau salée', famille: 'un liquide : de l\'eau et du sel dissous', c: 'faible', forme: 'becher', fond: '#bfdbfe', bord: '#60a5fa' },
       { cle: 'eau-distillee', puce: 'Eau distillée', nom: 'de l\'eau distillée', matiere: 'l\'eau distillée', famille: 'un liquide : de l\'eau pure', c: 'non', forme: 'becher', fond: '#ecfeff', bord: '#a5f3fc' },
       { cle: 'air', puce: 'Air (rien)', nom: 'rien : seulement de l\'air', matiere: 'l\'air', famille: 'un gaz', c: 'non', forme: 'vide' },
+      { cle: 'cable', puce: 'Câble électrique', nom: 'un câble électrique', special: true, forme: 'cable' },
       { cle: 'interrupteur', puce: 'Interrupteur', nom: 'un interrupteur', special: true, forme: 'interrupteur' },
       { cle: 'diode', puce: 'Diode', nom: 'une diode', special: true, forme: 'diode' }
     ];
@@ -132,7 +158,7 @@ MathsView.register({
     /* ================================================================== */
     /* L'état                                                              */
     /* ================================================================== */
-    var etat = { objet: null, ferme: false, sens: 1, testes: {}, vuInt: false, vuDiode: false };
+    var etat = { objet: null, ferme: false, sens: 1, cuivre: true, testes: {}, vuInt: false, vuDiode: false, vuCable: false };
     var temps = 0;
     // 'bon', 'faible' ou 'non' : ce que laisse passer ce qu'il y a entre les pinces
     function passage() {
@@ -140,6 +166,7 @@ MathsView.register({
       if (!o) return 'non';
       if (o.cle === 'interrupteur') return etat.ferme ? 'bon' : 'non';
       if (o.cle === 'diode') return etat.sens > 0 ? 'bon' : 'non';
+      if (o.cle === 'cable') return etat.cuivre ? 'bon' : 'non';   // les pinces touchent le cuivre, ou seulement la gaine
       return o.c;
     }
     function maj(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
@@ -150,6 +177,8 @@ MathsView.register({
                                                      : 'Interrupteur ouvert : de l\'air sépare ses lames, le courant ne passe pas.';
       if (o.cle === 'diode') return etat.sens > 0 ? 'Sens passant : la diode laisse passer le courant, comme un interrupteur fermé.'
                                                   : 'Sens bloquant : la diode arrête le courant, comme un interrupteur ouvert.';
+      if (o.cle === 'cable') return etat.cuivre ? 'Pinces sur le cuivre : le courant passe par le cuivre, la lampe brille.'
+                                                : 'Pinces sur la gaine : le plastique arrête le courant, la lampe reste éteinte.';
       if (p === 'bon') return 'La lampe brille : ' + o.matiere + ' est un conducteur.';
       if (p === 'faible') return 'La lampe brille faiblement : ' + o.matiere + ' conduit le courant, moins bien qu\'un métal.';
       return 'La lampe reste éteinte : ' + o.matiere + ' est un isolant.';
@@ -226,12 +255,25 @@ MathsView.register({
     var anneau = forme(function () { if (!est('diode')) return null; var x = etat.sens > 0 ? 298 : 334; return rect(x, YB - 11, x + 8, YB + 11); }, { fillColor: '#e5e7eb', strokeWidth: 0, layer: 6 });
     anneau.mvRole = 'anneau';
 
+    // le câble « en vrai » : une âme de cuivre, une gaine de plastique de couleur. Pinces sur le cuivre : les
+    // deux bouts sont dénudés jusqu'aux pinces. Pinces sur la gaine : elle court d'une pince à l'autre.
+    var XG1 = 268, XG2 = 372;
+    var ame = forme(function () { return est('cable') ? rect(PG - 4, YB - 3, PD + 4, YB + 3) : null; }, { fillColor: '#c2703d', strokeColor: '#8a4a22' });
+    ame.mvRole = 'ame';
+    var gaine = forme(function () { if (!est('cable')) return null; return etat.cuivre ? rect(XG1, YB - 10, XG2, YB + 10) : rect(PG - 8, YB - 10, PD + 8, YB + 10); },
+      { fillColor: '#2563eb', strokeColor: '#1e3a8a', layer: 5 });
+    gaine.mvRole = 'gaine';
+    // le cuivre continue sous la gaine : un filet clair le rappelle
+    forme(function () { return est('cable') ? [[etat.cuivre ? XG1 : PG - 8, YB], [etat.cuivre ? XG2 : PD + 8, YB]] : null; }, { fillOpacity: 0, strokeColor: '#fdba74', strokeWidth: 1.5, dash: 2, layer: 6 });
+    var labGaine = texte(XL, YB + 24, 'gaine de plastique : isolant', '#1e3a8a', 11, { cssStyle: 'font-weight:700;white-space:nowrap;pointer-events:none' });
+    var labAme = texte(XL, YB - 24, 'cuivre, au centre : conducteur', '#8a4a22', 11, { cssStyle: 'font-weight:700;white-space:nowrap;pointer-events:none' });
+
     var labAir = texte(XL, YB, 'air', '#94a3b8', 12, { cssStyle: 'font-weight:400;font-style:italic;pointer-events:none' });
     var labAirInt = texte(352, YB + 20, 'air', '#94a3b8', 11, { cssStyle: 'font-weight:400;font-style:italic;pointer-events:none' });
-    var labGeste = texte(XL, YB + 58, function () { return est('diode') ? 'clique sur la diode pour la retourner' : 'clique sur l\'interrupteur pour l\'ouvrir ou le fermer'; }, '#64748b', 11, { cssStyle: 'font-weight:400;white-space:nowrap;pointer-events:none' });
+    var labGeste = texte(XL, YB + 58, function () { return est('cable') ? 'clique sur le câble pour déplacer les pinces : sur le cuivre ou sur la gaine' : est('diode') ? 'clique sur la diode pour la retourner' : 'clique sur l\'interrupteur pour l\'ouvrir ou le fermer'; }, '#64748b', 11, { cssStyle: 'font-weight:400;white-space:nowrap;pointer-events:none' });
     var labObjet = texte(XL, 446, function () { var o = objet(etat.objet); return o ? 'Entre les pinces : ' + o.nom : 'Entre les pinces : rien pour l\'instant'; }, ENCRE, 14);
     labObjet.mvRole = 'objet';
-    var labFamille = texte(XL, 424, function () { var o = objet(etat.objet); return o && o.famille ? maj(o.matiere) + ', c\'est ' + o.famille + '.' : ''; }, '#64748b', 11.5, { cssStyle: 'font-weight:400;white-space:nowrap;pointer-events:none' });
+    var labFamille = texte(XL, 424, function () { var o = objet(etat.objet); return est('cable') ? 'Du cuivre au centre, une gaine de plastique de couleur autour.' : o && o.famille ? maj(o.matiere) + ', c\'est ' + o.famille + '.' : ''; }, '#64748b', 11.5, { cssStyle: 'font-weight:400;white-space:nowrap;pointer-events:none' });
 
     // --- Le symbole, pour l'interrupteur et la diode ----------------------------
     var Lsym = MathsCircuit.calques();
@@ -279,7 +321,9 @@ MathsView.register({
       Lsym = MathsCircuit.calques();
       if (est('interrupteur')) trace(Lsym, { t: 'int', ferme: etat.ferme }, 250, YS, 390, YS);
       if (est('diode')) trace(Lsym, { t: 'diode', pol: etat.sens }, 390, YS, 250, YS);
-      show(labSymbole, special); show(labSens, special); show(labCourant, est('diode'));
+      var symbole = est('interrupteur') || est('diode');
+      show(labSymbole, symbole); show(labSens, symbole); show(labCourant, est('diode'));
+      show(labGaine, est('cable')); show(labAme, est('cable'));
       attr(labSens, 'color', p === 'bon' ? '#15803d' : '#b91c1c');
       // la lampe témoin
       show(lueur, p !== 'non');
@@ -304,12 +348,14 @@ MathsView.register({
       if (o && !o.special) etat.testes[cle] = true;
       if (cle === 'interrupteur') etat.vuInt = true;
       if (cle === 'diode') etat.vuDiode = true;
+      if (cle === 'cable') { etat.vuCable = true; etat.cuivre = true; }
       temps = 0;
       ecrirePanneau(); refresh();
     }
     function basculer() {
       if (est('interrupteur')) etat.ferme = !etat.ferme;
       else if (est('diode')) etat.sens = -etat.sens;
+      else if (est('cable')) etat.cuivre = !etat.cuivre;
       else return;
       temps = 0;
       ecrirePanneau(); refresh();
@@ -370,6 +416,13 @@ MathsView.register({
         (est('diode') ? ' En ce moment : ' + b(etat.sens > 0 ? 'sens passant' : 'sens bloquant') + '.' : ''));
       if (!lignes.length) lignes.push('Essaie aussi l\'' + b('interrupteur') + ' et la ' + b('diode') + ' : conducteurs ou isolants ?');
       h += '<div class="props-label">Deux cas particuliers</div><ul class="props-list">' + lignes.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+      h += '<div class="props-label">Le câble électrique</div>';
+      if (!etat.vuCable) h += '<p style="margin:.2rem 0">Essaie aussi le ' + b('câble électrique') + ' : pourquoi du cuivre, et pourquoi une gaine de plastique autour ?</p>';
+      else h += '<p style="margin:.2rem 0" class="conducteurs-cable">Un câble réunit un conducteur et un isolant. ' + b('Au centre, du cuivre') + ' : c\'est un métal, un très bon ' + b('conducteur') +
+                ', le courant y passe comme on l\'espère. ' + b('Autour, une gaine de plastique de couleur') + ' : c\'est un ' + b('isolant') + ', le courant reste dans le cuivre et ' +
+                b('on peut toucher le câble sans danger') + '. La couleur sert à reconnaître les fils.' +
+                (est('cable') ? ' En ce moment : ' + b(etat.cuivre ? 'pinces sur le cuivre, la lampe brille' : 'pinces sur la gaine, la lampe reste éteinte') + '.' : '') +
+                ' Attention : si la gaine est abîmée et que le cuivre apparaît, le câble devient dangereux.</p>';
       panel.innerHTML = h;
     }
 
@@ -380,7 +433,8 @@ MathsView.register({
     mv.addControls([
       { type: 'button', id: 'interrupteur', label: 'Ouvrir / fermer l\'interrupteur', onClick: function () { if (!est('interrupteur')) choisir('interrupteur'); else basculer(); } },
       { type: 'button', id: 'diode', label: 'Retourner la diode', onClick: function () { if (!est('diode')) choisir('diode'); else basculer(); } },
-      { type: 'button', id: 'vider', label: 'Vider le tableau', onClick: function () { etat.testes = {}; etat.vuInt = false; etat.vuDiode = false; etat.objet = null; ecrirePanneau(); refresh(); } }
+      { type: 'button', id: 'cable', label: 'Câble : pinces sur le cuivre / sur la gaine', onClick: function () { if (!est('cable')) choisir('cable'); else basculer(); } },
+      { type: 'button', id: 'vider', label: 'Vider le tableau', onClick: function () { etat.testes = {}; etat.vuInt = false; etat.vuDiode = false; etat.vuCable = false; etat.objet = null; ecrirePanneau(); refresh(); } }
     ]);
     mv.extras.appendChild(panel);
     ecrirePanneau(); refresh();
