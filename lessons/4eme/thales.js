@@ -4,7 +4,8 @@
 MathsView.register({
   id: 'thales',
   title: 'Théorème de Thalès',
-  level: '3eme',
+  level: '4eme',
+  rappels: ['3eme'],   // revue en troisième, telle quelle
   category: 'geometrie',
   exercices: ['thales'],
   theme: 'Géométrie — configuration de Thalès',

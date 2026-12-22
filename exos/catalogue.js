@@ -177,12 +177,12 @@ MathsExos.catalogue = [
     chapitre: 'litteral', prerequis: ['relatifs'] },
   { code: 'pythagore', libelle: 'Théorème de Pythagore',  niveau: '4eme',
     chapitre: 'geometrie', prerequis: [] },
+  { code: 'thales',    libelle: 'Théorème de Thalès',     niveau: '4eme',
+    chapitre: 'geometrie', prerequis: ['fractions'] },
 
   /* --- 3ème -------------------------------------------------------------- */
   { code: 'identites', libelle: 'Identités remarquables', niveau: '3eme',
     chapitre: 'litteral', prerequis: ['distributivite'] },
-  { code: 'thales',    libelle: 'Théorème de Thalès',     niveau: '3eme',
-    chapitre: 'geometrie', prerequis: ['fractions'] },
   { code: 'trigo',     libelle: 'Trigonométrie',          niveau: '3eme',
     chapitre: 'geometrie', prerequis: ['pythagore'] },
 

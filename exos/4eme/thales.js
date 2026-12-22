@@ -1,5 +1,5 @@
 /*
- * thales — le théorème de Thalès (leçon 3ème du même nom).
+ * thales — le théorème de Thalès (leçon 4ème du même nom, rappelée en 3ème).
  *
  * Les longueurs sont construites à partir d'un rapport d'agrandissement entier
  * ou demi-entier : la réponse tombe juste. La correction écrit toujours la
@@ -11,7 +11,7 @@
   var O = ExosOutils;
 
   MathsExos.register({
-    id: 'thales', competence: 'thales', level: '3eme',
+    id: 'thales', competence: 'thales', level: '4eme',
     titre: 'Théorème de Thalès', paliers: 3,
 
     genere: function (rnd, palier) {
