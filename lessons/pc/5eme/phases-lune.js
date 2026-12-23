@@ -41,6 +41,15 @@ MathsView.lunePhase = function (c, r, phi) {
   pts.push(pts[0]);
   return pts;
 };
+/* Un méridien de la Lune vu depuis la Terre : la ligne qui va d'un pôle à
+   l'autre à la longitude lon (0 au milieu du disque, ±π/2 au bord). Sur la
+   boule il a la même forme que le terminateur : une demi-ellipse, droite au
+   milieu, de plus en plus bombée vers le bord. */
+MathsView.luneMeridien = function (c, r, lon) {
+  var pts = [], i, a, N = 40, k = Math.sin(lon);
+  for (i = 0; i <= N; i++) { a = -Math.PI / 2 + Math.PI * i / N; pts.push([c[0] + r * k * Math.cos(a), c[1] + r * Math.sin(a)]); }
+  return pts;
+};
 MathsView.PHASES_LUNE = ['nouvelle lune', 'premier croissant', 'premier quartier', 'gibbeuse croissante', 'pleine lune', 'gibbeuse décroissante', 'dernier quartier', 'dernier croissant'];
 
 MathsView.register({
@@ -309,6 +318,27 @@ MathsView.register({
     forme('ciel-soleil', { strokeColor: '#f59e0b', strokeWidth: 2, fillColor: '#facc15', fillOpacity: 1, layer: 2 }, function () { return volet === 'eclipses' && gauche() ? disque([CIEL.cx, 1.3], 0.9) : null; });
     forme('ciel-disque', { strokeColor: '#64748b', strokeWidth: 1, fillColor: '#334155', fillOpacity: 1, layer: 3 }, function () { return disque(cCiel(), rCiel()); });
     var cielEclaire = forme('ciel-eclaire', { strokeColor: '#fef9c3', strokeWidth: 0.5, fillColor: C_JOUR, fillOpacity: 1, layer: 4 }, function () { return MathsView.lunePhase(cCiel(), rCiel(), phi()); });
+    // volet 2 : des méridiens sur la Lune, tous les 30°. La Lune nous montre toujours la même face : ils ne bougent pas.
+    // Ils sont courbés parce que la Lune est une boule — exactement comme la limite entre le jour et la nuit.
+    var MERIDIENS = [-60, -30, 0, 30, 60];
+    var meridiens = forme('ciel-meridiens', { strokeColor: '#94a3b8', strokeWidth: 1, fillOpacity: 0, layer: 5 }, function () {
+      if (volet !== 'ombre') return null;
+      var pts = [];
+      MERIDIENS.forEach(function (d, i) { if (i) pts.push(null); pts = pts.concat(MathsView.luneMeridien(cCiel(), rCiel(), d * Math.PI / 180)); });
+      return pts;
+    });
+    // … et des parallèles, tous les 30° aussi. On regarde la Lune depuis le plan de son équateur : chaque parallèle
+    // est un cercle vu par la tranche, donc un trait droit — plus court et plus serré contre ses voisins vers les pôles.
+    var paralleles = forme('ciel-paralleles', { strokeColor: '#94a3b8', strokeWidth: 1, fillOpacity: 0, layer: 5 }, function () {
+      if (volet !== 'ombre') return null;
+      var pts = [], c = cCiel(), r = rCiel();
+      MERIDIENS.forEach(function (d, i) {
+        var l = d * Math.PI / 180, y = c[1] + r * Math.sin(l), dx = r * Math.cos(l);
+        if (i) pts.push(null);
+        pts.push([c[0] - dx, y], [c[0] + dx, y]);
+      });
+      return pts;
+    });
     function nomPhase() {
       if (volet === 'eclipses') {
         if (etat.sit === 'es') return alignement() >= 1 ? 'éclipse de Soleil' : 'nouvelle lune';
@@ -339,6 +369,7 @@ MathsView.register({
       ombreTerre.setAttribute({ visible: ombreTerreVisible(), fillOpacity: 0.3 * (volet === 'ombre' ? etat.ombre : 1) });
       labOmbreTerre.setAttribute({ visible: ombreTerreVisible() && (volet !== 'ombre' || etat.ombre >= 1) });
       ombreLune.setAttribute({ visible: ombreLuneVisible() }); labOmbreLune.setAttribute({ visible: ombreLuneVisible() });
+      meridiens.setAttribute({ visible: volet === 'ombre' }); paralleles.setAttribute({ visible: volet === 'ombre' });
       visee.setAttribute({ visible: vueDeDessus() }); faceVue.setAttribute({ visible: vueDeDessus() });
       // dans l'ombre de la Terre, la Lune n'est plus éclairée que par une faible lueur rougeâtre
       var teinte = melange(C_JOUR, '#9a3412', rouge);
@@ -401,6 +432,8 @@ MathsView.register({
           p('C\'est à la pleine lune que la Lune passe le plus près de l\'ombre de la Terre — et c\'est justement là qu\'on la voit ' + b('entièrement éclairée') + '. L\'idée de l\'ombre ne tient pas.');
           p('Vue de dessus, la Lune semble traverser l\'ombre. En réalité elle passe presque toujours ' + b('au-dessus ou au-dessous') + ' : c\'est le volet 3.');
         }
+        p('Dans le ciel, la Lune porte un quadrillage, comme un globe. Les ' + b('méridiens') + ' vont d\'un pôle à l\'autre : sur une ' + b('boule') + ', ils paraissent ' + b('courbés') + ', de plus en plus vers le bord. La limite entre le jour et la nuit est courbée de la même façon.');
+        p('Les ' + b('parallèles') + ' sont des cercles qu\'on voit ' + b('par la tranche') + ' : ils paraissent droits, et de plus en plus serrés vers les pôles.');
       } else if (volet === 'eclipses') {
         if (etat.sit === 'repos') {
           titre('On regarde maintenant de profil');

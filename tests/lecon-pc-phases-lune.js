@@ -186,6 +186,59 @@ if (H.steps) {
   if (texte('phase') !== 'pleine lune' || v3.c.f < 0.99) ko('volet 2, étape 3 : du côté de l\'ombre, la Lune est pleine');
   if (!/entièrement éclairée/.test(panneau()) || !/au-dessus ou au-dessous/.test(panneau())) ko('volet 2, étape 3 : pleine près de l\'ombre, et elle passe au-dessus ou au-dessous');
 }
+// Les méridiens de la Lune dans le ciel : cinq lignes de pôle à pôle, dans le disque, courbées sauf celle du milieu.
+function meridiens(nom) {
+  var o = objet('ciel-meridiens'), D = ciel().D, lignes = [[]];
+  if (!o || !visible(o)) { ko(nom + ' : les méridiens doivent être tracés sur la Lune du ciel'); return []; }
+  for (var i = 0; i < o.dataX.length; i++) { if (isNaN(o.dataX[i])) lignes.push([]); else lignes[lignes.length - 1].push([o.dataX[i], o.dataY[i]]); }
+  if (lignes.length !== 5) ko(nom + ' : cinq méridiens attendus, ' + lignes.length + ' tracés');
+  var fleches = lignes.map(function (l) {
+    var a = l[0], z = l[l.length - 1], m = l[(l.length - 1) / 2];
+    [a, z].forEach(function (q, k) { if (Math.abs(q[0] - D.c[0]) > 1e-6 || Math.abs(q[1] - (D.c[1] + (k ? 1 : -1) * D.r)) > 1e-6) ko(nom + ' : un méridien va d\'un pôle à l\'autre'); });
+    l.forEach(function (q) {
+      var x = (q[0] - D.c[0]) / D.r, y = (q[1] - D.c[1]) / D.r, f = (m[0] - D.c[0]) / D.r;
+      if (x * x + y * y > 1 + 1e-9) ko(nom + ' : un méridien sort du disque');
+      // sur la boule, à la longitude L : x = sin L · cos(latitude), y = sin(latitude)
+      if (Math.abs(x - f * Math.sqrt(Math.max(0, 1 - y * y))) > 1e-6) ko(nom + ' : un méridien n\'a pas la forme d\'un méridien de sphère');
+    });
+    return (m[0] - D.c[0]) / D.r;
+  });
+  [-60, -30, 0, 30, 60].forEach(function (d, k) { if (Math.abs(fleches[k] - Math.sin(d * Math.PI / 180)) > 1e-6) ko(nom + ' : le méridien ' + d + '° est mal placé'); });
+  return fleches;
+}
+// Les parallèles : cinq cercles vus par la tranche, donc cinq cordes horizontales du disque, à la hauteur sin(latitude).
+function paralleles(nom) {
+  var o = objet('ciel-paralleles'), D = ciel().D, lignes = [[]];
+  if (!o || !visible(o)) { ko(nom + ' : les parallèles doivent être tracés sur la Lune du ciel'); return ''; }
+  for (var i = 0; i < o.dataX.length; i++) { if (isNaN(o.dataX[i])) lignes.push([]); else lignes[lignes.length - 1].push([o.dataX[i], o.dataY[i]]); }
+  if (lignes.length !== 5) ko(nom + ' : cinq parallèles attendus, ' + lignes.length + ' tracés');
+  [-60, -30, 0, 30, 60].forEach(function (d, k) {
+    var l = lignes[k] || [], lat = d * Math.PI / 180;
+    if (l.length !== 2) { ko(nom + ' : un parallèle vu par la tranche est un trait droit'); return; }
+    l.forEach(function (q, c) {
+      var x = (q[0] - D.c[0]) / D.r, y = (q[1] - D.c[1]) / D.r;
+      if (Math.abs(y - Math.sin(lat)) > 1e-6) ko(nom + ' : le parallèle ' + d + '° n\'est pas à sa hauteur');
+      if (Math.abs(x - (c ? 1 : -1) * Math.cos(lat)) > 1e-6) ko(nom + ' : le parallèle ' + d + '° doit aller d\'un bord du disque à l\'autre');
+    });
+  });
+  return JSON.stringify(lignes);
+}
+var par1 = paralleles('volet 2, pleine lune');
+if (!/parallèles/.test(panneau()) || !/par la tranche/.test(panneau())) ko('volet 2 : le panneau doit dire pourquoi les parallèles paraissent droits');
+var m1 = meridiens('volet 2, pleine lune');
+if (!/méridiens/.test(panneau()) || !/boule/.test(panneau())) ko('volet 2 : le panneau doit dire ce que sont les lignes sur la Lune');
+// la Lune montre toujours la même face : le quadrillage ne bouge pas quand la phase change
+curseur.onInput(5); board.update();
+if (paralleles('volet 2, jour 5') !== par1) ko('volet 2 : les parallèles ne doivent pas bouger avec la phase');
+if (JSON.stringify(meridiens('volet 2, jour 5')) !== JSON.stringify(m1)) ko('volet 2 : les méridiens ne doivent pas bouger avec la phase');
+// au premier quartier, la limite jour/nuit est le méridien du milieu ; elle part du bord droit (croissant) et gagne
+// la gauche : un sixième de lunaison → méridien +30°, un tiers → méridien −30°
+[[LUNAISON / 4, 0], [LUNAISON / 6, 30], [LUNAISON / 3, -30]].forEach(function (c) {
+  curseur.onInput(c[0]); board.update();
+  var D = ciel().D, E = points('ciel-eclaire'), xs = E.filter(function (q) { return Math.abs(q[1] - D.c[1]) < 1e-9; }).map(function (q) { return (q[0] - D.c[0]) / D.r; });
+  var cible = Math.sin(c[1] * Math.PI / 180);
+  if (!xs.some(function (x) { return Math.abs(x - cible) < 0.03; })) ko('volet 2, jour ' + c[0].toFixed(1) + ' : la limite jour/nuit devrait suivre le méridien ' + c[1] + '°');
+});
 curseur.onInput(22); board.update(); verifier('volet 2, jour 22'); horsOmbre('volet 2, jour 22', true);
 if (!/nuit sur la Lune/.test(panneau())) ko('volet 2, au curseur : le panneau doit suivre');
 
@@ -195,6 +248,7 @@ if (!/nuit sur la Lune/.test(panneau())) ko('volet 2, au curseur : le panneau do
 pastille('3').onclick(); board.update();
 if (!H.steps || H.steps.length !== 4) ko('volet 3 : quatre étapes attendues');
 if (points('visee').length || points('face-vue').length) ko('volet 3 : de profil, pas de ligne de visée');
+if (points('ciel-meridiens').length || points('ciel-paralleles').length) ko('volet 3 : méridiens et parallèles ne sont montrés qu\'au volet 2');
 function profil() {
   var s = schema(), ot = points('ombre-terre'), ol = points('ombre-lune'), cs = points('ciel-soleil'), c = ciel();
   return { s: s, dy: s.M.c[1] - s.T.c[1], coteSoleil: s.M.c[0] < s.T.c[0], ot: ot.length ? boite(ot) : null, ol: ol.length ? boite(ol) : null,
