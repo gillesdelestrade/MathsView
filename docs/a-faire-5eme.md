@@ -1,71 +1,96 @@
 # À faire — leçons de maths de 5ème
 
-Liste établie le 23 décembre 2026 en comparant le site au programme de
-cinquième du BO hors-série n° 5 du 25 août 2005
-(<https://www.education.gouv.fr/bo/BoAnnexes/2005/hs5/annexe2_2.pdf>).
+Liste révisée le 23 décembre 2026 d'après le programme de mathématiques du
+cycle 4 en vigueur en cinquième depuis la rentrée 2026 : arrêté du 18 février
+2026, BO n° 10 du 5 mars 2026, annexe 2
+(<https://www.education.gouv.fr/bo/2026/Hebdo10/MENE2602912A>).
 
-La comparaison a été faite sur les titres et les mots-clés des leçons, sans
-relire chaque leçon : les points de la partie « À vérifier » sont à confirmer
-avant d'écrire quoi que ce soit.
+La première version de cette liste, du même jour, suivait le programme du BO
+hors-série n° 5 du 25 août 2005, qui ne s'applique plus. Ce qui en a été
+retiré est rappelé en fin de fichier.
+
+La comparaison avec le site a été faite sur les titres et les mots-clés des
+leçons, sans relire chaque leçon : les points de la partie « À vérifier » sont
+à confirmer avant d'écrire quoi que ce soit.
 
 Cocher une case quand la leçon est en ligne (leçon, exercices, contrôle).
 
 ## Leçons à créer
 
-### Organisation et gestion de données
-
-- [ ] **Effectifs et fréquences** (§ 1.4) — calculer des effectifs et des
-      fréquences ; écritures 4/10, 2/5, 0,4, 40 % d'une même fréquence ;
-      comparer deux populations d'effectifs différents.
-- [ ] **Regrouper des données en classes** (§ 1.4) — classes d'égale
-      amplitude, tableau d'effectifs par classe.
-- [ ] **Lire et construire un diagramme** (§ 1.4) — tuyaux d'orgue, bandes,
-      secteurs (circulaire et semi-circulaire), bâtons ; quel diagramme pour
-      quel type de données.
-- [ ] **L'histogramme** (§ 1.4) — données à caractère continu, classes
-      d'égale amplitude ; le lire, le construire.
-- [ ] **Compléter un tableau de proportionnalité, quatrième proportionnelle**
-      (§ 1.1) — passage par l'unité, rapport de linéarité, coefficient de
-      proportionnalité, propriété additive. Pas de produit en croix (réservé à
-      la 4ème).
-- [ ] **L'échelle d'une carte ou d'un dessin** (§ 1.1) — calculer et
-      utiliser une échelle.
-- [ ] **Le mouvement uniforme** (§ 1.1) — le reconnaître à la
-      proportionnalité entre durée et distance parcourue, et s'en servir. Sans
-      la relation d = vt (4ème).
-- [ ] **Produire une expression littérale** (§ 1.2) — traduire une situation
-      par une formule (le « milieu » de deux nombres, « multiple de 7 »,
-      formules d'aires et de volumes).
-
 ### Nombres et calculs
 
-- [ ] **Diviser par un décimal** (§ 2.1) — ramener à une division dont le
-      diviseur est entier, en lien avec les égalités d'écritures
-      fractionnaires.
-- [ ] **Tester une égalité** (§ 2.4) — une égalité à une ou deux lettres
-      est-elle vraie pour des valeurs données ? Exemple du programme :
-      3y = 4x + 2. Aussi des inégalités.
+- [ ] **Diviser par un décimal** — ramener à une division dont le diviseur
+      est entier, en lien avec les égalités de fractions.
+- [ ] **Produire une formule** — traduire une situation par une expression
+      littérale : double, triple, carré, successeur, prédécesseur, aire,
+      périmètre.
+- [ ] **Tester une égalité** — une égalité entre deux expressions à une
+      variable est-elle vraie pour une valeur donnée ? (Le programme de 2026
+      ne cite plus les égalités à deux lettres ni les inégalités.)
+- [ ] **Premières équations : ax = c et x + b = c** — la lettre comme
+      inconnue ; modéliser un problème d'opération à trou par une équation ;
+      résoudre par l'opération inverse. La seule leçon d'équations du site est
+      en 4ème (ax + b = c et au-delà).
 
-### Géométrie
+### Espace et géométrie
 
-- [ ] **Le parallélogramme et ses propriétés** (§ 3.1) — définition,
-      propriétés des côtés, des diagonales et des angles, justifiées par la
-      symétrie centrale ; propriétés directes et réciproques. Rectangle,
-      losange, carré vus comme parallélogrammes particuliers (diagonales,
-      éléments de symétrie).
-- [ ] **Construire un parallélogramme** (§ 3.1) — sur papier uni, à partir de
-      ses propriétés ; cas du rectangle, du losange, du carré.
-- [ ] **Patrons du prisme droit et du cylindre** (§ 3.2) — prisme à base
-      triangulaire ou parallélogramme ; pour le cylindre, le rectangle de la
-      surface latérale à partir du rayon (périmètre du cercle).
+- [ ] **Le parallélogramme et ses propriétés** — définition, propriétés
+      caractéristiques des côtés opposés et des diagonales ; s'en servir pour
+      donner la nature d'un quadrilatère. Rectangle, losange, carré définis
+      comme parallélogrammes particuliers, avec leurs propriétés
+      caractéristiques. (La propriété des angles n'est plus citée.)
+- [ ] **Construire un parallélogramme** — à partir d'une propriété
+      caractéristique des côtés ou des diagonales.
+- [ ] **Aire du parallélogramme et des figures complexes** — formule de
+      l'aire du parallélogramme, lien avec celle du triangle ; aire d'une
+      figure découpée en figures simples ; conversions d'unités de longueur et
+      d'aire dans les problèmes. (L'aire latérale du prisme et du cylindre
+      n'est plus citée : au plus un prolongement de la leçon sur les patrons.)
+- [ ] **Patrons du prisme droit et du cylindre** — mettre en relation une
+      perspective cavalière et un patron de pavé, de prisme droit, de cylindre
+      de révolution.
+- [ ] **Volume du prisme droit et du cylindre** — volume du cube, du pavé, du
+      prisme droit, du cylindre de révolution ; aire du disque ; unités de
+      volume et de capacité. Pas de leçon dédiée aujourd'hui : « Perspective
+      cavalière » en parle, le générateur « Volumes des solides usuels »
+      existe, et les unités sont traitées côté physique-chimie dans « Le
+      volume et ses unités ».
 
-### Grandeurs et mesures
+### Organisation et gestion de données
 
-- [ ] **Aire du parallélogramme** (§ 4.3) — formule déduite de celle du
-      rectangle ; en déduire celle du triangle (côté × hauteur associée ÷ 2).
-- [ ] **Aire latérale et aire par décomposition** (§ 4.3) — aire latérale
-      d'un prisme droit ou d'un cylindre (périmètre de la base × hauteur) ;
-      aire d'une surface découpée en surfaces simples.
+- [ ] **Effectifs et fréquences** — recueillir et organiser des données ;
+      calculer des effectifs et des fréquences, en écriture décimale,
+      fractionnaire ou en pourcentage.
+- [ ] **Lire et construire un diagramme** — tableau, diagramme en barres,
+      diagramme circulaire, graphique cartésien ; choisir la représentation
+      adaptée à ce qu'on veut montrer.
+- [ ] **La moyenne d'une série de données** — calculer et interpréter une
+      moyenne simple (la moyenne pondérée est en 4ème).
+
+### Proportionnalité, fonctions
+
+- [ ] **Résoudre un problème de proportionnalité** — linéarité pour la
+      multiplication et pour l'addition, retour à l'unité, coefficient de
+      proportionnalité (prix unitaire). Sans produit en croix ; l'expression
+      « quatrième proportionnelle » est du programme de 4ème.
+- [ ] **L'échelle d'une carte ou d'un dessin** — l'échelle comme coefficient
+      de proportionnalité ; la calculer, s'en servir.
+- [ ] **La vitesse moyenne** — coefficient de proportionnalité entre durée et
+      distance parcourue. Remplace « Le mouvement uniforme » du programme de
+      2005.
+- [ ] **« En fonction de » : tableau de valeurs et graphique** — produire un
+      tableau de valeurs à partir d'une formule, le lire ; placer les points
+      dans un repère ; lire et interpréter un graphique (courbe ou nuage de
+      points) ; produire une formule simple traduisant la dépendance de deux
+      grandeurs.
+
+### Pensée informatique
+
+- [ ] **Programmer par blocs** — enchaîner des instructions simples ; entrées
+      et sorties d'un programme ; écrire une formule comme expression
+      informatique et prévoir sa valeur ; modifier les paramètres d'un
+      programme donné ; boucle « répéter n fois ». Aucune leçon de ce domaine
+      sur le site : le format est à décider.
 
 ## À vérifier dans les leçons existantes
 
@@ -73,30 +98,49 @@ Chaque point peut déboucher sur un complément à une leçon existante, ou sur
 une nouvelle leçon.
 
 - [ ] **Parallélogramme** — « Les quadrilatères » (6ème) traite les familles
-      et les diagonales : fait-elle le lien avec la symétrie centrale ? Si
-      oui, la leçon « Le parallélogramme et ses propriétés » ci-dessus peut
-      être réduite.
-- [ ] **Écrire une expression à partir d'une suite d'opérations** (§ 2.1) —
-      le vocabulaire « le produit de 3 par la somme de 18 et de 5 » (terme,
-      facteur) est-il dans « Enchaînement d'opérations et priorités » ?
-- [ ] **Reproduire un angle au compas** (§ 3.1) — pas trouvé dans « Construire
-      un triangle » ni dans « Constructions au compas ».
-- [ ] **Distance de deux points sur une droite graduée** (§ 1.3) — à chercher
-      dans « Nombres relatifs sur une droite ».
-- [ ] **Calculer des durées et des horaires** (§ 4.1) — « Convertir des
-      durées » existe ; le calcul d'horaires y est-il ?
-- [ ] **Volume du prisme droit et du cylindre** (§ 4.4) — pas de leçon dédiée ;
-      « Perspective cavalière » en parle et le générateur « Volumes des solides
-      usuels » existe. Vérifier aussi la proportionnalité du volume à la
-      hauteur et à l'aire de la base, et les changements d'unités de volume
-      (traités côté physique-chimie dans « Le volume et ses unités »).
+      et les diagonales : que reste-t-il à faire dans « Le parallélogramme et
+      ses propriétés » ci-dessus ?
+- [ ] **Écrire une expression à partir d'une suite d'opérations** — traduire
+      un problème ou un programme de calcul en une seule expression ; nommer
+      un calcul (somme, produit, terme, facteur). Est-ce dans « Enchaînement
+      d'opérations et priorités » ?
+- [ ] **Valeur absolue** — le programme demande de la définir, avec l'opposé.
+      Le mot apparaît dans les trois leçons sur les relatifs : y est-elle
+      définie ?
+- [ ] **Critères de divisibilité par 3 et par 9** — désormais au programme de
+      5ème ; « Critères de divisibilité » (6ème) cite le 9 : suffisant ?
+- [ ] **Développer, factoriser, réduire** — k(a + b) = ka + kb sur des
+      expressions littérales et réduction de ax + b : à chercher dans
+      « Distributivité » et « Calculer une expression littérale ».
+- [ ] **Démontrer par le calcul littéral, réfuter par un contre-exemple** —
+      rien de dédié trouvé.
+- [ ] **Puissances** — « Découvrir les puissances » couvre-t-elle les carrés
+      de 0 à 12, le cube, et le calcul d'expressions avec des puissances ?
+- [ ] **Probabilités** — répéter une expérience aléatoire et consigner les
+      résultats dans un tableau d'effectifs et de fréquences : est-ce dans les
+      deux leçons de probabilités ?
+- [ ] **Proportionnalité et nuage de points** — reconnaître graphiquement
+      qu'un nuage de points relève ou non de la proportionnalité : est-ce dans
+      « Reconnaître la proportionnalité : tableau et graphique » ?
 
 ## Déjà couvert
 
-Priorités opératoires, distributivité, relatifs (opposé, ordre, somme,
-parenthèses), fractions (proportion, comparaison, opérations, égalités),
-pourcentages, repérage dans le plan, reconnaissance de la proportionnalité,
-angles et parallèles, somme des angles, construction de triangles et
-inégalité triangulaire, cercle circonscrit, médianes, hauteurs, symétrie
-centrale, perspective cavalière. Viennent des leçons de 6ème : divisibilité,
-périmètres, rapporteur, aires du triangle et du disque.
+Priorités opératoires, distributivité, relatifs (droite graduée, ordre,
+somme et différence, parenthèses), fractions (proportion, comparaison,
+opérations, égalités), pourcentages, puissances, substitution dans une
+expression littérale, repérage dans le plan, reconnaissance de la
+proportionnalité, vocabulaire des probabilités et équiprobabilité, angles et
+parallèles, somme des angles, construction de triangles, cercle circonscrit,
+médianes (dont le partage en deux aires égales), hauteurs, symétrie centrale,
+perspective cavalière. Viennent des leçons de 6ème : divisibilité, périmètres,
+rapporteur, aires du triangle et du disque.
+
+## Retiré de la liste (programme de 2005, absent de celui de 2026)
+
+- Regrouper des données en classes.
+- L'histogramme.
+- Tuyaux d'orgue, diagramme en bandes, diagramme semi-circulaire.
+- Aire latérale du prisme droit et du cylindre.
+- Reproduire un angle au compas.
+- Distance de deux points sur une droite graduée.
+- Calculer des durées et des horaires.
