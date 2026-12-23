@@ -48,6 +48,7 @@ MathsView.register({
   title: 'Les phases de la Lune',
   level: '5eme',
   matiere: 'pc',
+  exercices: ['pc-phases-lune'],
   category: 'signaux',
   subcategory: 'La lumière',
   theme: 'La Lune est toujours à moitié éclairée : selon sa place autour de la Terre, on voit plus ou moins de cette moitié — les huit phases, les éclipses, et les 29 jours ½',

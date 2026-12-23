@@ -223,6 +223,8 @@ MathsExos.catalogue = [
     chapitre: 'signaux', matiere: 'pc', prerequis: ['pc-sources-lumiere'] },
   { code: 'pc-soleil-terre-lune',  libelle: 'Le système Soleil – Terre – Lune', niveau: '5eme',
     chapitre: 'signaux', matiere: 'pc', prerequis: ['pc-sources-lumiere'] },
+  { code: 'pc-phases-lune',        libelle: 'Les phases de la Lune',     niveau: '5eme',
+    chapitre: 'signaux', matiere: 'pc', prerequis: ['pc-soleil-terre-lune'] },
 
   /* --- Physique-chimie (2nde) : constitution de la matière ---------------
      Un chapitre à part ('chimie-2de') : le boss d'un chapitre demande la
