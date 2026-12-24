@@ -173,6 +173,8 @@ MathsExos.catalogue = [
     niveau: '5eme', chapitre: 'geometrie-5e', prerequis: ['aires'] },
   { code: 'construire-parallelogramme', libelle: 'Construire un parallélogramme',
     niveau: '5eme', chapitre: 'geometrie-5e', prerequis: ['parallelogramme'] },
+  { code: 'patrons-prisme-cylindre', libelle: 'Patrons du prisme droit et du cylindre',
+    niveau: '5eme', chapitre: 'geometrie-5e', prerequis: [] },
   { code: 'aire-figures-complexes', libelle: 'Aire d\'une figure complexe',
     niveau: '5eme', chapitre: 'geometrie-5e', prerequis: ['parallelogramme', 'conversions'] },
   { code: 'durees',         libelle: 'Convertir des durées',     niveau: '5eme',

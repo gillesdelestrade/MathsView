@@ -54,7 +54,9 @@ Cocher une case quand la leçon est en ligne (leçon, exercices, contrôle).
       figure découpée en figures simples ; conversions d'unités de longueur et
       d'aire dans les problèmes. (L'aire latérale du prisme et du cylindre
       n'est plus citée : au plus un prolongement de la leçon sur les patrons.)
-- [ ] **Patrons du prisme droit et du cylindre** — mettre en relation une
+- [x] **Patrons du prisme droit et du cylindre** — *leçon (le patron se
+      plie à l'écran) et exercices en ligne depuis le 24 décembre 2026, chacun
+      avec son contrôle.* Mettre en relation une
       perspective cavalière et un patron de pavé, de prisme droit, de cylindre
       de révolution.
 - [ ] **Volume du prisme droit et du cylindre** — volume du cube, du pavé, du
