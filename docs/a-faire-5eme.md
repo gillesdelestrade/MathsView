@@ -34,9 +34,9 @@ Cocher une case quand la leçon est en ligne (leçon, exercices, contrôle).
 
 ### Espace et géométrie
 
-- [ ] **Le parallélogramme et ses propriétés** — *leçon en ligne depuis le
-      23 décembre 2026 (« Le parallélogramme : propriétés et aire », avec son
-      contrôle) ; exercices à écrire.* Définition, propriétés
+- [x] **Le parallélogramme et ses propriétés** — *leçon « Le parallélogramme :
+      propriétés et aire » en ligne depuis le 23 décembre 2026, exercices
+      depuis le 24, chacun avec son contrôle.* Définition, propriétés
       caractéristiques des côtés opposés et des diagonales ; s'en servir pour
       donner la nature d'un quadrilatère. Rectangle, losange, carré définis
       comme parallélogrammes particuliers, avec leurs propriétés
@@ -45,8 +45,8 @@ Cocher une case quand la leçon est en ligne (leçon, exercices, contrôle).
       caractéristique des côtés ou des diagonales.
 - [ ] **Aire du parallélogramme et des figures complexes** — *l'aire du
       parallélogramme et le lien avec le triangle sont dans la leçon « Le
-      parallélogramme : propriétés et aire » ; restent les figures complexes,
-      les conversions et les exercices.* Formule de
+      parallélogramme : propriétés et aire » et ses exercices ; restent les
+      figures complexes et les conversions.* Formule de
       l'aire du parallélogramme, lien avec celle du triangle ; aire d'une
       figure découpée en figures simples ; conversions d'unités de longueur et
       d'aire dans les problèmes. (L'aire latérale du prisme et du cylindre

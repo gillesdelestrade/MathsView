@@ -51,6 +51,7 @@ MathsView.register({
   category: 'geometrie',
   subcategory: 'Figures planes',
   theme: 'Géométrie — le parallélogramme',
+  exercices: ['parallelogramme'],
   description:
     'Tu connais le <strong>parallélogramme</strong> depuis la 6ème : ses côtés opposés sont ' +
     'parallèles. Ici tu déplaces trois sommets, <strong>A, B et C</strong>, et le quatrième se ' +

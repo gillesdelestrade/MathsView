@@ -169,6 +169,8 @@ MathsExos.catalogue = [
     chapitre: 'geometrie-5e', prerequis: [] },
   { code: 'sym-centrale',   libelle: 'Symétrie centrale',        niveau: '5eme',
     chapitre: 'geometrie-5e', prerequis: [] },
+  { code: 'parallelogramme', libelle: 'Le parallélogramme : propriétés et aire',
+    niveau: '5eme', chapitre: 'geometrie-5e', prerequis: ['aires'] },
   { code: 'durees',         libelle: 'Convertir des durées',     niveau: '5eme',
     chapitre: 'grandeurs-5e', prerequis: ['tables'] },
 
