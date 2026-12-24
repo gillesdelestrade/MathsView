@@ -24,6 +24,7 @@ MathsView.register({
   category: 'geometrie',
   subcategory: 'Grandeurs et mesures',
   exercices: ['aires'],
+  rappels: ['5eme'],   // revue en 5ème avant « Aire d'une figure complexe »
   theme: 'Grandeurs — aire des figures usuelles',
   description:
     'L\'<strong>aire</strong> d\'une figure, c\'est la taille de la surface qu\'elle ' +

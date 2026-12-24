@@ -31,6 +31,7 @@ MathsView.register({
   category: 'geometrie',
   subcategory: 'Grandeurs et mesures',
   exercices: ['conversions'],
+  rappels: ['5eme'],   // revue en 5ème avant « Aire d'une figure complexe »
   theme: 'Grandeurs — unités et tableau de conversion',
   description:
     'Pour changer d\'unité, on range les chiffres dans un <strong>tableau de ' +

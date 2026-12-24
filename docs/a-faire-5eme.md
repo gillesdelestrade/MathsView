@@ -45,10 +45,11 @@ Cocher une case quand la leçon est en ligne (leçon, exercices, contrôle).
       parallèles) et exercices en ligne depuis le 24 décembre 2026, chacun
       avec son contrôle.* À partir d'une propriété
       caractéristique des côtés ou des diagonales.
-- [ ] **Aire du parallélogramme et des figures complexes** — *l'aire du
+- [x] **Aire du parallélogramme et des figures complexes** — *l'aire du
       parallélogramme et le lien avec le triangle sont dans la leçon « Le
-      parallélogramme : propriétés et aire » et ses exercices ; restent les
-      figures complexes et les conversions.* Formule de
+      parallélogramme : propriétés et aire » ; les figures complexes et les
+      conversions dans la leçon « Aire d'une figure complexe », en ligne avec
+      ses exercices et leurs contrôles depuis le 24 décembre 2026.* Formule de
       l'aire du parallélogramme, lien avec celle du triangle ; aire d'une
       figure découpée en figures simples ; conversions d'unités de longueur et
       d'aire dans les problèmes. (L'aire latérale du prisme et du cylindre
