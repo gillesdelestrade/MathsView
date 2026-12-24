@@ -17,18 +17,18 @@ Construit avec [JSXGraph](https://jsxgraph.org) (figures interactives) et
 Aucune installation, aucun build, aucun appel réseau : ça marche hors-ligne.
 
 <!-- compteurs:debut -->
-État actuel : **99 leçons** (82 de maths, 17 de physique-chimie) et **un jeu de repérage**, **92 générateurs d'exercices** couvrant 92 compétences ;
-**95 leçons mènent directement à un entraînement**.
+État actuel : **100 leçons** (83 de maths, 17 de physique-chimie) et **un jeu de repérage**, **93 générateurs d'exercices** couvrant 93 compétences ;
+**96 leçons mènent directement à un entraînement**.
 
 | Niveau | Maths | Physique-chimie | Total |
 |---|---:|---:|---:|
 | 6ème | 15 | — | 15 |
-| 5ème | 27 | 15 | 42 |
+| 5ème | 28 | 15 | 43 |
 | 4ème | 3 | — | 3 |
 | 3ème | 3 | — | 3 |
 | 2nde | 32 | 2 | 34 |
 | 1ère | 2 | — | 2 |
-| **Total** | **82** | **17** | **99** |
+| **Total** | **83** | **17** | **100** |
 
 Une leçon est comptée dans le niveau où elle est enseignée d'abord, même si elle est rappelée plus tard.
 <!-- compteurs:fin -->

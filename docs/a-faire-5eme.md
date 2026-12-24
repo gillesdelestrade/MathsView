@@ -41,7 +41,9 @@ Cocher une case quand la leçon est en ligne (leçon, exercices, contrôle).
       donner la nature d'un quadrilatère. Rectangle, losange, carré définis
       comme parallélogrammes particuliers, avec leurs propriétés
       caractéristiques. (La propriété des angles n'est plus citée.)
-- [ ] **Construire un parallélogramme** — à partir d'une propriété
+- [x] **Construire un parallélogramme** — *leçon (compas, diagonales,
+      parallèles) et exercices en ligne depuis le 24 décembre 2026, chacun
+      avec son contrôle.* À partir d'une propriété
       caractéristique des côtés ou des diagonales.
 - [ ] **Aire du parallélogramme et des figures complexes** — *l'aire du
       parallélogramme et le lien avec le triangle sont dans la leçon « Le
