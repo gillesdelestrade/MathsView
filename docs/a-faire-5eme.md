@@ -34,14 +34,19 @@ Cocher une case quand la leçon est en ligne (leçon, exercices, contrôle).
 
 ### Espace et géométrie
 
-- [ ] **Le parallélogramme et ses propriétés** — définition, propriétés
+- [ ] **Le parallélogramme et ses propriétés** — *leçon en ligne depuis le
+      23 décembre 2026 (« Le parallélogramme : propriétés et aire », avec son
+      contrôle) ; exercices à écrire.* Définition, propriétés
       caractéristiques des côtés opposés et des diagonales ; s'en servir pour
       donner la nature d'un quadrilatère. Rectangle, losange, carré définis
       comme parallélogrammes particuliers, avec leurs propriétés
       caractéristiques. (La propriété des angles n'est plus citée.)
 - [ ] **Construire un parallélogramme** — à partir d'une propriété
       caractéristique des côtés ou des diagonales.
-- [ ] **Aire du parallélogramme et des figures complexes** — formule de
+- [ ] **Aire du parallélogramme et des figures complexes** — *l'aire du
+      parallélogramme et le lien avec le triangle sont dans la leçon « Le
+      parallélogramme : propriétés et aire » ; restent les figures complexes,
+      les conversions et les exercices.* Formule de
       l'aire du parallélogramme, lien avec celle du triangle ; aire d'une
       figure découpée en figures simples ; conversions d'unités de longueur et
       d'aire dans les problèmes. (L'aire latérale du prisme et du cylindre
@@ -97,9 +102,6 @@ Cocher une case quand la leçon est en ligne (leçon, exercices, contrôle).
 Chaque point peut déboucher sur un complément à une leçon existante, ou sur
 une nouvelle leçon.
 
-- [ ] **Parallélogramme** — « Les quadrilatères » (6ème) traite les familles
-      et les diagonales : que reste-t-il à faire dans « Le parallélogramme et
-      ses propriétés » ci-dessus ?
 - [ ] **Écrire une expression à partir d'une suite d'opérations** — traduire
       un problème ou un programme de calcul en une seule expression ; nommer
       un calcul (somme, produit, terme, facteur). Est-ce dans « Enchaînement

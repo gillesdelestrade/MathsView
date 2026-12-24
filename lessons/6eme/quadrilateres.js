@@ -38,6 +38,7 @@ MathsView.register({
   category: 'geometrie',
   subcategory: 'Figures planes',
   exercices: ['quadrilateres'],
+  rappels: ['5eme'],   // revue en 5ème avant « Le parallélogramme : propriétés et aire »
   theme: 'Géométrie — familles de quadrilatères',
   description:
     'Un <strong>quadrilatère</strong> a quatre côtés. Selon que ses côtés sont ' +
