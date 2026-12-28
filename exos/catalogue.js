@@ -238,6 +238,10 @@ MathsExos.catalogue = [
      Un chapitre à part ('chimie-2de') : le boss d'un chapitre demande la
      ceinture verte sur TOUTES ses compétences, et un élève de 5ème n'a pas
      à maîtriser la mole pour valider le sien. */
+  { code: 'pc-composition-melange', libelle: 'Corps purs, mélanges et composition', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] },
+  { code: 'pc-identifier-espece', libelle: 'Identifier une espèce chimique', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-composition-melange'] },
   { code: 'pc-concentration-masse', libelle: 'Concentration en masse et dissolution', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] },
   { code: 'pc-dilution', libelle: 'La dilution', niveau: '2nde',
