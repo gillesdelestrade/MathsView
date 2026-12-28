@@ -238,6 +238,8 @@ MathsExos.catalogue = [
      Un chapitre à part ('chimie-2de') : le boss d'un chapitre demande la
      ceinture verte sur TOUTES ses compétences, et un élève de 5ème n'a pas
      à maîtriser la mole pour valider le sien. */
+  { code: 'pc-concentration-masse', libelle: 'Concentration en masse et dissolution', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] },
   { code: 'pc-quantite-matiere', libelle: 'La quantité de matière : mole et masse molaire', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] }
 ];
