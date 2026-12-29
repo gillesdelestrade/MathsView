@@ -1,5 +1,6 @@
 /*
- * L'atome : numéro atomique Z et nombre de masse A (2nde, physique-chimie).
+ * L'atome : Z, A, cortège électronique et électrons de valence (2nde,
+ * physique-chimie — fiche A4 du livre de la classe).
  *
  * On choisit un atome dans le tableau périodique (les 118 éléments, sous la
  * figure) : la figure le dessine particule par particule et écrit sa fiche
@@ -12,8 +13,14 @@
  *
  *  - LA FICHE D'IDENTITÉ. Le nom, l'écriture conventionnelle (A en haut, Z en
  *    bas, à gauche du symbole), puis le décompte : Z protons, A − Z neutrons,
- *    A nucléons, Z électrons (l'atome est neutre), les couches électroniques
- *    et, pour Z ≤ 18, la configuration électronique au programme.
+ *    A nucléons, la charge du noyau Q = Z × e, Z électrons (l'atome est
+ *    neutre), les couches électroniques et, pour Z ≤ 18, la formule
+ *    électronique au programme.
+ *
+ *  - LES ÉLECTRONS DE VALENCE (Z ≤ 18). La dernière couche occupée et ses
+ *    électrons sont en orange sur le dessin, les sous-couches de cette couche
+ *    aussi dans la formule électronique ; une sous-couche qui n'est pas
+ *    saturée est soulignée de pointillés.
  *
  *  - LES ISOTOPES. Pour une vingtaine d'éléments, des pastilles proposent
  *    d'autres isotopes : Z ne bouge pas, seul le nombre de neutrons change.
@@ -31,12 +38,13 @@
  */
 MathsView.register({
   id: 'atome',
-  title: 'L\'atome : Z et A',
+  title: 'L\'atome',
   level: '2nde',
   matiere: 'pc',
   category: 'chimie',
   subcategory: 'L\'atome',
-  theme: 'Numéro atomique Z, nombre de masse A — protons, neutrons, électrons : choisir un atome dans le tableau périodique, le voir particule par particule et lire sa fiche d\'identité',
+  exercices: ['pc-atome'],
+  theme: 'Numéro atomique Z, nombre de masse A, formule électronique et électrons de valence : choisir un atome dans le tableau périodique, le voir particule par particule et lire sa fiche d\'identité',
   description:
     'Un atome, c\'est un <strong>noyau</strong> — des <strong style="color:#dc2626">protons</strong> et des ' +
     '<strong style="color:#64748b">neutrons</strong> — entouré d\'<strong style="color:#2563eb">électrons</strong>. ' +
@@ -45,11 +53,14 @@ MathsView.register({
     'symbole : \\({}^{A}_{Z}\\text{X}\\).' +
     '<br>Clique sur un élément du <strong>tableau périodique</strong>, sous la figure : l\'atome se dessine et sa ' +
     '<strong>fiche d\'identité</strong> s\'écrit. Avec <strong>▶ Construire l\'atome</strong>, il se monte pas à pas ' +
-    '(protons, neutrons, électrons). Les trois premières lignes du tableau (\\(Z \\leqslant 18\\)) sont celles du programme.',
+    '(protons, neutrons, électrons). Pour les trois premières lignes du tableau (\\(Z \\leqslant 18\\)), celles du programme, ' +
+    'la fiche donne la <strong>formule électronique</strong> et les <strong style="color:#ea580c">électrons de valence</strong>, en orange sur le dessin.',
   notes:
     '<ul>' +
     '<li><strong>Le noyau</strong> est au centre de l\'atome. Il contient des <strong>protons</strong>, chargés ' +
     'positivement, et des <strong>neutrons</strong>, sans charge. Protons et neutrons sont les <strong>nucléons</strong>.</li>' +
+    '<li><strong>La charge.</strong> Un proton porte la charge élémentaire \\(e = 1{,}60\\times10^{-19}\\) C, un électron la charge ' +
+    '\\(-e\\). Le noyau, avec ses \\(Z\\) protons, porte la charge \\(Q = Z \\times e\\).</li>' +
     '<li><strong>Les électrons</strong>, chargés négativement, se déplacent autour du noyau : c\'est le cortège électronique.</li>' +
     '<li><strong>Le numéro atomique</strong> \\(Z\\) est le nombre de protons. Il identifie l\'élément : \\(Z = 6\\), c\'est ' +
     'toujours du carbone.</li>' +
@@ -64,8 +75,15 @@ MathsView.register({
     '\\(m_{\\text{nucléon}} = 1{,}67\\times10^{-27}\\) kg.</li>' +
     '<li><strong>Les tailles.</strong> L\'atome mesure environ \\(10^{-10}\\) m, son noyau \\(10^{-15}\\) m : 100 000 fois ' +
     'moins. L\'atome est presque entièrement fait de vide — le dessin n\'est pas à l\'échelle.</li>' +
-    '<li><strong>Les électrons se rangent par couches</strong> : 2 au plus sur la première, 8 sur la deuxième… Pour ' +
-    '\\(Z \\leqslant 18\\), on écrit la configuration électronique : \\(1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^5\\) pour le chlore.</li>' +
+    '<li><strong>Les électrons se rangent par couches</strong>, numérotées \\(n = 1, 2, 3\\), elles-mêmes découpées en ' +
+    '<strong>sous-couches</strong> : une sous-couche <em>s</em> contient 2 électrons au plus, une sous-couche <em>p</em> 6 au plus. ' +
+    'Une sous-couche qui contient son maximum d\'électrons est <strong>saturée</strong>.</li>' +
+    '<li><strong>La règle de remplissage</strong> (pour \\(Z \\leqslant 18\\)) : les électrons occupent 1s, puis 2s, 2p, 3s et 3p, ' +
+    'dans cet ordre, en ne passant à la suivante que lorsque la sous-couche est saturée.</li>' +
+    '<li><strong>La formule électronique</strong> (ou configuration électronique) donne le nombre d\'électrons de chaque ' +
+    'sous-couche, en exposant : \\(1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^5\\) pour le chlore (\\(Z = 17\\)).</li>' +
+    '<li><strong>Les électrons de valence</strong> sont ceux de la dernière couche occupée, la couche externe (le plus grand ' +
+    '\\(n\\)). Pour le chlore, c\'est la couche \\(n = 3\\) : \\(3s^2\\,3p^5\\), soit \\(2 + 5 = 7\\) électrons de valence.</li>' +
     '</ul>',
   board: {
     boundingbox: [0, 480, 640, 0], keepaspectratio: false,
@@ -75,9 +93,9 @@ MathsView.register({
 
   /* La fiche bristol à recopier (voir js/fiches.js). */
   fiche: {
-    titre: 'L\'atome : Z et A',
+    titre: 'L\'atome',
     figures: [{
-      legende: 'Lithium 7 : 3 protons, 4 neutrons, 3 électrons.',
+      legende: 'Lithium 7 : 3 protons, 4 neutrons, 3 électrons, dont 1 de valence (orange).',
       boundingbox: [-10, 10, 10, -10],
       largeur: 42, hauteur: 42,
       dessine: function (board) {
@@ -87,7 +105,7 @@ MathsView.register({
         [3.6, 7.4].forEach(function (r) { board.create('circle', [[0, 0], r], { strokeColor: '#94a3b8', strokeWidth: 1, dash: 2, fillColor: 'none', fixed: true, highlight: false }); });
         var noyau = [[0, 0, 'n'], [1.25, 0.5, 'p'], [-1.2, 0.6, 'p'], [0.1, 1.4, 'n'], [-0.6, -1.25, 'n'], [0.85, -1.1, 'p'], [-1.9, -0.6, 'n']];
         noyau.forEach(function (b) { boule(b[0], b[1], b[2] === 'p' ? '#dc2626' : '#64748b', 5); });
-        boule(0, 3.6, '#2563eb', 3.5); boule(0, -3.6, '#2563eb', 3.5); boule(7.4, 0, '#2563eb', 3.5);
+        boule(0, 3.6, '#2563eb', 3.5); boule(0, -3.6, '#2563eb', 3.5); boule(7.4, 0, '#ea580c', 3.5);
       }
     }],
     points: [
@@ -95,12 +113,15 @@ MathsView.register({
       '<b>Numéro atomique</b> \\( Z \\) : le nombre de protons. Il identifie l\'élément.',
       '<b>Nombre de masse</b> \\( A \\) : le nombre de nucléons. Neutrons : \\( A - Z \\).',
       'L\'atome est <b>neutre</b> : autant d\'électrons que de protons, \\( Z \\).',
-      'Écriture conventionnelle : \\( {}^{A}_{Z}\\text{X} \\). <b>Isotopes</b> : même \\( Z \\), \\( A \\) différents.'
+      'Écriture conventionnelle : \\( {}^{A}_{Z}\\text{X} \\). <b>Isotopes</b> : même \\( Z \\), \\( A \\) différents.',
+      '<b>Formule électronique</b> (\\( Z \\leqslant 18 \\)) : on remplit 1s, 2s, 2p, 3s, 3p — 2 électrons au plus en <i>s</i>, 6 en <i>p</i>.',
+      '<b>Électrons de valence</b> : ceux de la dernière couche (le plus grand \\( n \\)).'
     ],
     exemples: [
       '\\( {}^{23}_{11}\\text{Na} \\) : 11 protons, \\( 23 - 11 = 12 \\) neutrons, 11 électrons.',
       '\\( {}^{12}_{6}\\text{C} \\) et \\( {}^{14}_{6}\\text{C} \\) : 6 protons tous les deux, mais 6 et 8 neutrons.',
-      '\\( m_{\\text{atome}} \\approx A \\times 1{,}67 \\times 10^{-27} \\) kg.'
+      'Cl (\\( Z = 17 \\)) : \\( 1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^5 \\) → \\( 2 + 5 = 7 \\) électrons de valence.',
+      '\\( m_{\\text{atome}} \\approx A \\times 1{,}67 \\times 10^{-27} \\) kg ; charge du noyau \\( Q = Z \\times e \\).'
     ]
   },
 
@@ -188,6 +209,15 @@ MathsView.register({
       var occ = sousCouches(Z);
       return ORDRE.filter(function (sc) { return occ[sc] > 0; }).map(function (sc) { return sc + exposant(occ[sc]); }).join(' ');
     }
+    // au programme (Z ≤ 18) : la couche externe, ses électrons (de valence), les sous-couches saturées ou non
+    function auProgramme(Z) { return Z <= 18; }
+    function valence(Z) { var c = couchesDe(Z); return { n: c.length, nb: c[c.length - 1] }; }
+    function occupees(Z) {
+      var occ = sousCouches(Z);
+      return ORDRE.filter(function (sc) { return occ[sc] > 0; }).map(function (sc) {
+        return { nom: sc, nb: occ[sc], max: CAPACITE[sc.charAt(1)], n: +sc.charAt(0) };
+      });
+    }
     var ELEMENTS = DONNEES.split('|').map(function (d, i) {
       var t = d.split(' '), Z = i + 1, pl = place(Z);
       return { Z: Z, sym: t[0], nom: t[1], A: +t[2], place: pl, famille: familleDe(Z), couches: couchesDe(Z),
@@ -198,7 +228,7 @@ MathsView.register({
     /* ==================================================================== */
     /* Les écritures                                                         */
     /* ==================================================================== */
-    var C_P = '#dc2626', C_N = '#64748b', C_E = '#2563eb', C_A = '#7c3aed', C_INK = '#1e293b', C_GRIS = '#64748b';
+    var C_P = '#dc2626', C_N = '#64748b', C_E = '#2563eb', C_V = '#ea580c', C_A = '#7c3aed', C_INK = '#1e293b', C_GRIS = '#64748b';
     function pluriel(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
     function virgule(s) { return String(s).replace('.', ','); }
     // l'écriture scientifique à trois chiffres significatifs : « 2,00 × 10⁻²⁶ »
@@ -206,6 +236,14 @@ MathsView.register({
       var e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
       if (Number(m.toFixed(2)) >= 10) { m /= 10; e++; }
       return virgule(m.toFixed(2)) + ' × 10' + exposant(e);
+    }
+    // la formule électronique de la figure : la couche de valence en orange, une sous-couche non saturée soulignée de pointillés
+    function formule(Z) {
+      var v = valence(Z);
+      return occupees(Z).map(function (sc) {
+        return '<span class="atome-sc' + (sc.n === v.n ? ' atome-sc-valence' : '') + (sc.nb < sc.max ? ' atome-sc-ouverte' : '') + '" style="color:' + (sc.n === v.n ? C_V : C_E) +
+               (sc.nb < sc.max ? ';border-bottom:2px dotted ' + (sc.n === v.n ? C_V : C_E) : '') + '">' + sc.nom + exposant(sc.nb) + '</span>';
+      }).join(' ');
     }
     function b(t) { return '<b>' + t + '</b>'; }
     function col(c, t) { return '<span style="color:' + c + '">' + t + '</span>'; }
@@ -319,10 +357,13 @@ MathsView.register({
     var ELECTRONS = reserve(MAX_E, function () { return posE; }, C_E, 'electron');
 
     // la légende des boules, sous l'atome
-    [[62, C_P, 'proton (+)'], [156, C_N, 'neutron'], [240, C_E, 'électron (−)']].forEach(function (l) {
+    [[22, C_P, 'proton (+)'], [104, C_N, 'neutron'], [170, C_E, 'électron (−)']].forEach(function (l) {
       board.create('point', [l[0], 44], { name: '', size: 5, fillColor: l[1], strokeColor: '#fff', strokeWidth: 1, fixed: true, withLabel: false, showInfobox: false, highlight: false });
       texte(l[0] + 10, 44, l[2], C_GRIS, 12, { anchorX: 'left', visible: true });
     });
+    var legValence = board.create('point', [264, 44], { name: '', size: 5, fillColor: C_V, strokeColor: '#fff', strokeWidth: 1, fixed: true, withLabel: false, showInfobox: false, highlight: false, visible: false });
+    var labLegValence = texte(274, 44, 'de valence', C_V, 12, { anchorX: 'left', cssStyle: 'font-weight:700;white-space:nowrap' });
+    labLegValence.mvRole = 'legende-valence';
     texte(12, 18, 'Pas à l\'échelle : le noyau est 100 000 fois plus petit que l\'atome.', '#94a3b8', 11, { anchorX: 'left', visible: true });
 
     // la phrase au-dessus de l'atome
@@ -362,17 +403,23 @@ MathsView.register({
       t.mvRole = role;
       return t;
     }
-    var pastP = pastille(308, C_P), pastN = pastille(278, C_N), pastE = pastille(208, C_E);
-    var ligneP = ligne(308, function () { return b(pluriel(el.Z, 'proton')) + '  ·  ' + col(C_P, b('Z = ' + el.Z)); }, 'ligne-p');
-    var ligneN = ligne(278, function () { var N = A - el.Z; return b(pluriel(N, 'neutron')) + '  ·  A − Z = ' + A + ' − ' + el.Z; }, 'ligne-n');
-    var ligneA = ligne(246, function () { return col(C_A, b('A = ' + A)) + '  ·  ' + pluriel(A, 'nucléon'); }, 'ligne-a', { fontSize: 13 });
+    var pastP = pastille(312, C_P), pastN = pastille(288, C_N), pastE = pastille(208, C_E);
+    var ligneP = ligne(312, function () { return b(pluriel(el.Z, 'proton')) + '  ·  ' + col(C_P, b('Z = ' + el.Z)); }, 'ligne-p');
+    var ligneN = ligne(288, function () { var N = A - el.Z; return b(pluriel(N, 'neutron')) + '  ·  A − Z = ' + A + ' − ' + el.Z; }, 'ligne-n');
+    var ligneA = ligne(265, function () { return col(C_A, b('A = ' + A)) + '  ·  ' + pluriel(A, 'nucléon'); }, 'ligne-a', { fontSize: 13 });
+    var ligneQ = ligne(243, function () { return 'charge Q = Z × e = ' + b(sci(el.Z * 1.6e-19) + ' C'); }, 'ligne-q', { fontSize: 12.5 });
     var ligneE = ligne(208, function () { return b(pluriel(el.Z, 'électron')) + '  ·  autour du noyau'; }, 'ligne-e');
     var ligneNeutre = texte(FX, 182, function () { return 'atome neutre : ' + pluriel(el.Z, 'électron') + ' pour ' + pluriel(el.Z, 'proton'); }, C_GRIS, 11.5);
     ligneNeutre.mvRole = 'neutre';
-    var labCouches = texte(FX, 140, function () { return 'Couches : ' + b(el.couches.join(el.couches.length > 5 ? '\u202f·\u202f' : ' · ')); }, C_INK, 12.5);
+    var labCouches = texte(FX, 144, function () { return 'Couches : ' + b(el.couches.join(el.couches.length > 5 ? '\u202f·\u202f' : ' · ')); }, C_INK, 12.5);
     labCouches.mvRole = 'couches';
-    var labConfig = texte(FX, 112, function () { return el.Z <= 18 ? configuration(el.Z) : ''; }, C_E, 15, { cssStyle: 'font-weight:800;white-space:nowrap' });
+    var labConfig = texte(FX, 120, function () { return auProgramme(el.Z) ? formule(el.Z) : ''; }, C_E, 15, { cssStyle: 'font-weight:800;white-space:nowrap' });
     labConfig.mvRole = 'config';
+    var labValence = texte(FX, 95, function () {
+      var v = valence(el.Z);
+      return auProgramme(el.Z) ? b(pluriel(v.nb, 'électron') + ' de valence') + '  ·  couche n = ' + v.n : '';
+    }, C_V, 12.5);
+    labValence.mvRole = 'valence';
     var sepNoyau = board.create('segment', [[GX, 228], [620, 228]], { strokeColor: '#e2e8f0', strokeWidth: 1.5, fixed: true, highlight: false, layer: 2 });
     var sepCortege = board.create('segment', [[GX, 162], [620, 162]], { strokeColor: '#e2e8f0', strokeWidth: 1.5, fixed: true, highlight: false, layer: 2 });
     var sepHaut = board.create('segment', [[GX, 330], [620, 330]], { strokeColor: '#e2e8f0', strokeWidth: 1.5, fixed: true, highlight: false, layer: 2 });
@@ -382,13 +429,23 @@ MathsView.register({
       var nP = Math.ceil(avance('protons') * Z), nN = Math.ceil(avance('neutrons') * N), nE = Math.ceil(avance('electrons') * Z);
       PROTONS.forEach(function (p, i) { show(p, i < nP); if (i < nP) attr(p, 'size', tailleNucleon); });
       NEUTRONS.forEach(function (p, i) { show(p, i < nN); if (i < nN) attr(p, 'size', tailleNucleon); });
-      ELECTRONS.forEach(function (p, i) { show(p, i < nE); if (i < nE) attr(p, 'size', tailleElectron); });
-      COUCHES.forEach(function (c, i) { show(c, i < el.couches.length && depuis('electrons')); });
+      // les électrons sont rangés couche après couche : ceux de valence sont les derniers
+      var prog = auProgramme(Z), val = valence(Z), premierValence = Z - val.nb;
+      ELECTRONS.forEach(function (p, i) {
+        show(p, i < nE);
+        if (i < nE) { attr(p, 'size', tailleElectron); attr(p, 'fillColor', prog && i >= premierValence ? C_V : C_E); }
+      });
+      COUCHES.forEach(function (c, i) {
+        var externe = prog && i === val.n - 1;
+        show(c, i < el.couches.length && depuis('electrons'));
+        attr(c, 'strokeColor', externe ? C_V : '#94a3b8'); attr(c, 'strokeWidth', externe ? 1.5 : 1);
+      });
       // la fiche d'identité se remplit au même rythme
       show(pastP, depuis('protons')); show(ligneP, depuis('protons'));
-      show(pastN, depuis('neutrons')); show(ligneN, depuis('neutrons')); show(ligneA, depuis('neutrons'));
+      show(pastN, depuis('neutrons')); show(ligneN, depuis('neutrons')); show(ligneA, depuis('neutrons')); show(ligneQ, depuis('protons'));
       show(pastE, depuis('electrons')); show(ligneE, depuis('electrons')); show(ligneNeutre, depuis('electrons'));
-      show(labCouches, depuis('electrons')); show(labConfig, depuis('electrons') && Z <= 18);
+      show(labCouches, depuis('electrons')); show(labConfig, depuis('electrons') && prog);
+      show(labValence, depuis('electrons') && prog); show(legValence, depuis('electrons') && prog); show(labLegValence, depuis('electrons') && prog);
       show(labEcriture, depuis('ecriture')); show(labNoteA, depuis('ecriture')); show(labNoteZ, depuis('ecriture'));
       ecrirePanneau();
       board.update();
@@ -399,6 +456,14 @@ MathsView.register({
     /* ==================================================================== */
     var panel = document.createElement('div');
     panel.className = 'props-panel atome-fiche';
+    // « Sous-couches saturées : 1s, 2s — 2p ne l'est pas (4 électrons sur 6). »
+    function saturation(Z) {
+      var sc = occupees(Z), pleines = sc.filter(function (x) { return x.nb === x.max; }), ouverte = sc.filter(function (x) { return x.nb < x.max; })[0];
+      var t = pleines.length ? 'Sous-couche' + (pleines.length > 1 ? 's' : '') + ' saturée' + (pleines.length > 1 ? 's' : '') + ' : ' + b(pleines.map(function (x) { return x.nom; }).join(', ')) : '';
+      if (!ouverte) return t + ' — toutes les sous-couches occupées sont saturées.';
+      var reste = b(ouverte.nom) + ' ' + (pleines.length ? 'ne l\'est pas' : 'n\'est pas saturée') + ' (' + pluriel(ouverte.nb, 'électron') + ' sur ' + ouverte.max + ').';
+      return pleines.length ? t + ' — ' + reste : 'La sous-couche ' + reste;
+    }
     function ecrirePanneau() {
       var Z = el.Z, N = A - Z, pl = el.place, parDefaut = A === el.A;
       var iso = parDefaut ? (radioactif(el) ? 'élément radioactif : c\'est son isotope le plus stable' : el.isotopes.length > 1 || Z > 1 ? 'c\'est l\'isotope le plus abondant' : '')
@@ -408,8 +473,12 @@ MathsView.register({
         '<li>' + b('Symbole : ' + el.sym) + ' — écriture conventionnelle ' + b('<sup style="color:' + C_A + '">' + A + '</sup><sub style="color:' + C_P + ';margin-left:-.1em">' + Z + '</sub>' + el.sym) + '.</li>' +
         '<li>' + col(C_P, b('Numéro atomique Z = ' + Z)) + ' : le noyau contient ' + b(pluriel(Z, 'proton')) + '. C\'est ce nombre qui fait que l\'atome est un atome ' + de(el.nom) + '.</li>' +
         '<li>' + col(C_A, b('Nombre de masse A = ' + A)) + ' : le noyau contient ' + b(pluriel(A, 'nucléon')) + ', dont A − Z = ' + A + ' − ' + Z + ' = ' + b(pluriel(N, 'neutron')) + '.' + (iso ? ' <em>(' + iso + ')</em>' : '') + '</li>' +
+        '<li>Charge du noyau : Q = Z × e = ' + Z + ' × 1,60 × 10⁻¹⁹ = ' + b(sci(Z * 1.6e-19) + ' C') + ' (chaque proton porte la charge élémentaire e).</li>' +
         '<li>' + col(C_E, b(pluriel(Z, 'électron'))) + ' autour du noyau : autant que de protons, l\'atome est ' + b('électriquement neutre') + '.</li>' +
-        '<li>Couches électroniques : ' + b(el.couches.join(' · ')) + (Z <= 18 ? ' — configuration ' + b(configuration(Z)) + '.' : '.') + '</li>' +
+        '<li>Couches électroniques : ' + b(el.couches.join(' · ')) + (auProgramme(Z) ? ' — formule électronique ' + b(configuration(Z)) + '.' : '.') + '</li>' +
+        (auProgramme(Z) ? '<li class="atome-saturation">' + saturation(Z) + '</li>' +
+                          '<li class="atome-valence">' + col(C_V, b(pluriel(valence(Z).nb, 'électron') + ' de valence')) + ' : ceux de la dernière couche occupée, la couche n = ' + valence(Z).n +
+                          ' (' + occupees(Z).filter(function (sc) { return sc.n === valence(Z).n; }).map(function (sc) { return sc.nom + exposant(sc.nb); }).join(' ') + ').</li>' : '') +
         '<li>Dans le tableau : ' + b('période ' + pl.periode) + (pl.colonne ? ', ' + b('colonne ' + pl.colonne) : '') + ' — ' + FAMILLES[el.famille][0] + '.</li>' +
         '<li>Masse : m ≈ A × m(nucléon) = ' + A + ' × 1,67 × 10⁻²⁷ = ' + b(sci(A * 1.67e-27) + ' kg') + '.</li>' +
         '</ul>';

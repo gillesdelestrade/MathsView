@@ -1,5 +1,5 @@
 /*
- * La leçon « L'atome : Z et A » (2nde, physique-chimie), montée avec le VRAI
+ * La leçon « L'atome » (2nde, physique-chimie), montée avec le VRAI
  * JSXGraph (renderer « no »).
  *
  * Les 118 cases du tableau périodique sont cliquées une à une, et tout ce que
@@ -18,7 +18,15 @@
  *   lignes protons / neutrons / nucléons / électrons sont refaites ; la
  *   configuration (Z ≤ 18) est refaite par remplissage 1s 2s 2p 3s 3p ; les
  *   couches d'une quinzaine d'atomes (gaz nobles, Cr, Cu, Pd, Au, U…) sont
- *   comparées à leurs valeurs connues ; la masse du panneau est recalculée.
+ *   comparées à leurs valeurs connues ; la masse du panneau et la charge du
+ *   noyau Q = Z × e sont recalculées.
+ *   Les électrons de valence (Z ≤ 18) — les boules orange sont comptées : il y
+ *   en a autant que d'électrons sur la couche de plus grand n, elles sont
+ *   toutes sur le cercle extérieur, seul cercle orange ; la ligne de la fiche
+ *   et le panneau donnent ce nombre et cette couche ; dans la formule, les
+ *   sous-couches de valence et les sous-couches non saturées sont marquées,
+ *   elles et elles seules ; la phrase des sous-couches saturées est refaite.
+ *   Au-delà de Z = 18, rien de tout cela ne s'affiche.
  *   Les isotopes — chaque pastille change A et le nombre de neutrons, jamais
  *   Z ni les électrons.
  *   La construction — rien avant la première étape, puis les protons seuls,
@@ -67,6 +75,48 @@ function sci(v) {
   if (Number(m.toFixed(2)) >= 10) { m /= 10; e++; }
   return m.toFixed(2).replace('.', ',') + ' × 10⁻' + String(-e).split('').map(function (d) { return SUP.charAt(+d); }).join('');
 }
+// le remplissage refait pour Z ≤ 18 : [['1s', 2, 2], …] (nom, électrons, maximum)
+function remplissage(Z) {
+  var out = [], reste = Z;
+  [['1s', 2], ['2s', 2], ['2p', 6], ['3s', 2], ['3p', 6]].forEach(function (c) { var n = Math.min(reste, c[1]); reste -= n; if (n) out.push([c[0], n, c[1]]); });
+  return out;
+}
+function couleur(o, cle) { var v = o.visProp[cle]; return String(typeof v === 'function' ? v() : v).toLowerCase(); }
+var ORANGE = '#ea580c';
+/* Les électrons de valence d'un atome dessiné : `rayons` et `parCouche` viennent du recomptage. */
+function relireValence(nom, Z, E, C, rayons, d) {
+  var oranges = E.filter(function (p) { return couleur(p, 'fillcolor') === ORANGE; }), cerclesOranges = C.filter(function (c) { return couleur(c, 'strokecolor') === ORANGE; });
+  var pan = H.panneau(), brutConfig = brut('config');
+  if (Z > 18) {
+    if (oranges.length || cerclesOranges.length || lu('valence') !== null || lu('legende-valence') !== null || /de valence|saturée/.test(strip(pan))) ko(nom + 'au-delà de Z = 18, pas d\'électrons de valence ni de sous-couches');
+    return;
+  }
+  var R = remplissage(Z), n = +R[R.length - 1][0].charAt(0), nb = R.filter(function (x) { return +x[0].charAt(0) === n; }).reduce(function (t, x) { return t + x[1]; }, 0);
+  function s(k, mot) { return k + ' ' + mot + (k > 1 ? 's' : ''); }
+  if (oranges.length !== nb) ko(nom + oranges.length + ' électrons orange pour ' + nb + ' électrons de valence');
+  if (oranges.some(function (p) { return Math.abs(d(p) - rayons[rayons.length - 1]) > 0.01; })) ko(nom + 'un électron de valence n\'est pas sur la couche externe');
+  if (rayons.length !== n || cerclesOranges.length !== 1 || Math.abs(cerclesOranges[0].Radius() - rayons[n - 1]) > 0.01) ko(nom + 'seul le cercle de la couche externe (n = ' + n + ') doit être orange');
+  if (lu('valence') !== s(nb, 'électron') + ' de valence · couche n = ' + n) ko(nom + 'ligne de valence : ' + lu('valence'));
+  if (lu('legende-valence') !== 'de valence') ko(nom + 'la légende doit expliquer la couleur orange');
+  if (strip(pan).indexOf(s(nb, 'électron') + ' de valence : ceux de la dernière couche occupée, la couche n = ' + n + ' (') < 0) ko(nom + 'le panneau ne donne pas les électrons de valence');
+  // la formule de la figure : une étiquette par sous-couche, marquée « valence » et « ouverte » à bon escient
+  var re = /<span class="atome-sc( atome-sc-valence)?( atome-sc-ouverte)?"[^>]*>([123][sp])[⁰¹²³⁴⁵⁶⁷⁸⁹]+<\/span>/g, m, k = 0;
+  while ((m = re.exec(brutConfig))) {
+    var x = R[k++];
+    if (!x || m[3] !== x[0]) { ko(nom + 'formule de la figure illisible'); break; }
+    if (!!m[1] !== (+x[0].charAt(0) === n)) ko(nom + 'la sous-couche ' + x[0] + ' est mal marquée (valence)');
+    if (!!m[2] !== (x[1] < x[2])) ko(nom + 'la sous-couche ' + x[0] + ' est mal marquée (saturée ou non)');
+  }
+  if (k !== R.length) ko(nom + k + ' sous-couches marquées dans la formule pour ' + R.length);
+  // la phrase des sous-couches saturées, refaite
+  var sat = /class="atome-saturation">(.*?)<\/li>/.exec(pan), pleines = R.filter(function (x) { return x[1] === x[2]; }).map(function (x) { return x[0]; }), ouverte = R.filter(function (x) { return x[1] < x[2]; })[0];
+  var attendu = (pleines.length ? 'Sous-couche' + (pleines.length > 1 ? 's saturées' : ' saturée') + ' : ' + pleines.join(', ') : '') +
+    (!ouverte ? ' — toutes les sous-couches occupées sont saturées.'
+              : pleines.length ? ' — ' + ouverte[0] + ' ne l\'est pas (' + s(ouverte[1], 'électron') + ' sur ' + ouverte[2] + ').'
+                               : 'La sous-couche ' + ouverte[0] + ' n\'est pas saturée (' + s(ouverte[1], 'électron') + ' sur ' + ouverte[2] + ').');
+  if (!sat || strip(sat[1]) !== attendu) ko(nom + 'sous-couches saturées : « ' + (sat && strip(sat[1])) + ' » au lieu de « ' + attendu + ' »');
+  if (R.filter(function (x) { return x[1] < x[2]; }).length > 1) ko(nom + 'le contrôle lui-même trouve deux sous-couches ouvertes');
+}
 function periodeDe(Z) { var p = 1; while (Z > NOBLES[p - 1]) p++; return p; }
 
 /* Tout ce que la figure montre d'un atome, recompté. `nom` situe le message. */
@@ -104,6 +154,7 @@ function relire(nom, Z, sym) {
   L.forEach(function (x, n) { if (!(x >= 1) && !(x === 0 && n < L.length - 1)) ko(nom + 'couche vide en bout'); if (x > 2 * (n + 1) * (n + 1)) ko(nom + 'la couche ' + (n + 1) + ' déborde : ' + x); });
   if (COUCHES_CONNUES[Z] && COUCHES_CONNUES[Z].join() !== L.join()) ko(nom + 'couches ' + L.join('·') + ' au lieu de ' + COUCHES_CONNUES[Z].join('·'));
   if (Z <= 18 ? lu('config') !== config(Z) : lu('config') !== null) ko(nom + 'configuration : ' + lu('config'));
+  relireValence(nom, Z, E, C, rayons, d);
   // les lignes de la fiche
   function s(n, mot) { return n + ' ' + mot + (n > 1 ? 's' : ''); }
   if (lu('ligne-p') !== s(Z, 'proton') + ' · Z = ' + Z) ko(nom + 'ligne des protons : ' + lu('ligne-p'));
@@ -113,6 +164,8 @@ function relire(nom, Z, sym) {
   if ((lu('neutre') || '').indexOf(s(Z, 'électron') + ' pour ' + s(Z, 'proton')) < 0) ko(nom + 'neutralité : ' + lu('neutre'));
   if (lu('commentaire') !== 'Noyau : ' + s(A, 'nucléon') + ' · autour : ' + s(Z, 'électron')) ko(nom + 'phrase du haut : ' + lu('commentaire'));
   var pan = strip(H.panneau());
+  if (lu('ligne-q') !== 'charge Q = Z × e = ' + sci(Z * 1.6e-19) + ' C') ko(nom + 'ligne de la charge : ' + lu('ligne-q'));
+  if (pan.indexOf('Q = Z × e = ' + Z + ' × 1,60 × 10⁻¹⁹ = ' + sci(Z * 1.6e-19) + ' C') < 0) ko(nom + 'charge du noyau fausse dans le panneau');
   if (pan.indexOf(A + ' × 1,67 × 10⁻²⁷ = ' + sci(A * 1.67e-27) + ' kg') < 0) ko(nom + 'masse du panneau fausse');
   if (pan.indexOf('Numéro atomique Z = ' + Z + ' ') < 0 || pan.indexOf('Nombre de masse A = ' + A + ' ') < 0 || pan.indexOf('A − Z = ' + A + ' − ' + Z + ' = ' + s(N, 'neutron')) < 0)
     ko(nom + 'le panneau ne reprend pas Z, A et A − Z');
@@ -169,6 +222,7 @@ var nConstructions = 0;
   H.jouer(1);
   if (vus('proton').length !== Z || vus('neutron').length || vus('electron').length) ko(nom + 'étape 1 : les ' + Z + ' protons seuls');
   if (!lu('ligne-p') || lu('ligne-n') || lu('ligne-e') || lu('ecriture')) ko(nom + 'étape 1 : seule la ligne des protons');
+  if (!lu('ligne-q') || lu('valence') || lu('legende-valence')) ko(nom + 'étape 1 : la charge du noyau, pas encore les électrons de valence');
   if (!/Z = \d+ proton/.test(lu('commentaire'))) ko(nom + 'étape 1, phrase : ' + lu('commentaire'));
   H.jouer(2);
   if (vus('proton').length !== Z || vus('neutron').length !== N || vus('electron').length) ko(nom + 'étape 2 : les neutrons rejoignent le noyau');
@@ -177,6 +231,7 @@ var nConstructions = 0;
   H.jouer(3);
   if (vus('electron').length !== Z || !vus('couche').length || lu('ecriture')) ko(nom + 'étape 3 : les électrons, pas encore l\'écriture');
   if (!/neutre/.test(lu('commentaire'))) ko(nom + 'étape 3 : l\'atome est neutre');
+  if ((lu('valence') !== null) !== (Z <= 18)) ko(nom + 'étape 3 : les électrons de valence arrivent avec les électrons (Z ≤ 18 seulement)');
   H.jouer(4);
   if (!lu('ecriture')) ko(nom + 'étape 4 : l\'écriture conventionnelle');
   if (etat() !== complet) ko(nom + 'la construction terminée ne redonne pas l\'écran complet');

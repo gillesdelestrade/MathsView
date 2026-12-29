@@ -17,8 +17,8 @@ Construit avec [JSXGraph](https://jsxgraph.org) (figures interactives) et
 Aucune installation, aucun build, aucun appel réseau : ça marche hors-ligne.
 
 <!-- compteurs:debut -->
-État actuel : **107 leçons** (85 de maths, 22 de physique-chimie) et **un jeu de repérage**, **100 générateurs d'exercices** couvrant 100 compétences ;
-**103 leçons mènent directement à un entraînement**.
+État actuel : **107 leçons** (85 de maths, 22 de physique-chimie) et **un jeu de repérage**, **101 générateurs d'exercices** couvrant 101 compétences ;
+**104 leçons mènent directement à un entraînement**.
 
 | Niveau | Maths | Physique-chimie | Total |
 |---|---:|---:|---:|

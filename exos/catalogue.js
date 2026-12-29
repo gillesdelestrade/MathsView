@@ -248,6 +248,8 @@ MathsExos.catalogue = [
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-concentration-masse'] },
   { code: 'pc-dosage-etalonnage', libelle: 'Dosage par étalonnage', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-dilution'] },
+  { code: 'pc-atome', libelle: 'L\'atome', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] },
   { code: 'pc-quantite-matiere', libelle: 'La quantité de matière : mole et masse molaire', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] }
 ];
