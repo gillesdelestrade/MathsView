@@ -252,6 +252,8 @@ MathsExos.catalogue = [
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] },
   { code: 'pc-ions', libelle: 'Ions et solides ioniques', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-atome'] },
+  { code: 'pc-classification', libelle: 'La classification périodique', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-atome'] },
   { code: 'pc-quantite-matiere', libelle: 'La quantité de matière : mole et masse molaire', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] }
 ];
