@@ -271,5 +271,9 @@ MathsExos.catalogue = [
   { code: 'pc-transformation-nucleaire', libelle: 'La transformation nucléaire', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-atome', 'pc-equation-reaction'] },
   { code: 'pc-quantite-matiere', libelle: 'La quantité de matière : mole et masse molaire', niveau: '2nde',
-    chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] }
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] },
+
+  /* --- Physique-chimie (2nde) : mouvement et interactions ---------------- */
+  { code: 'pc-relativite-mouvement', libelle: 'La relativité du mouvement', niveau: '2nde',
+    chapitre: 'mouvement-2de', matiere: 'pc', prerequis: [] }
 ];
