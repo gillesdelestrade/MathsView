@@ -268,6 +268,8 @@ MathsExos.catalogue = [
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-equation-reaction'] },
   { code: 'pc-chromatographie', libelle: 'La chromatographie sur couche mince', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-identifier-espece'] },
+  { code: 'pc-transformation-nucleaire', libelle: 'La transformation nucléaire', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-atome', 'pc-equation-reaction'] },
   { code: 'pc-quantite-matiere', libelle: 'La quantité de matière : mole et masse molaire', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] }
 ];
