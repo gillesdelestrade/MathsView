@@ -254,6 +254,10 @@ MathsExos.catalogue = [
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-atome'] },
   { code: 'pc-classification', libelle: 'La classification périodique', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-atome'] },
+  { code: 'pc-stabilite-ions', libelle: 'Stabilité et ions monoatomiques', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-ions', 'pc-classification'] },
+  { code: 'pc-lewis', libelle: 'Molécules et schéma de Lewis', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-stabilite-ions'] },
   { code: 'pc-quantite-matiere', libelle: 'La quantité de matière : mole et masse molaire', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] }
 ];
