@@ -258,6 +258,8 @@ MathsExos.catalogue = [
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-ions', 'pc-classification'] },
   { code: 'pc-lewis', libelle: 'Molécules et schéma de Lewis', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-stabilite-ions'] },
+  { code: 'pc-transformation-physique', libelle: 'La transformation physique', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-etats-eau'] },
   { code: 'pc-quantite-matiere', libelle: 'La quantité de matière : mole et masse molaire', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] }
 ];
