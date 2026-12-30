@@ -260,6 +260,10 @@ MathsExos.catalogue = [
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-stabilite-ions'] },
   { code: 'pc-transformation-physique', libelle: 'La transformation physique', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-etats-eau'] },
+  { code: 'pc-equation-reaction', libelle: 'Équilibrer une équation de réaction', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-ions'] },
+  { code: 'pc-reactif-limitant', libelle: 'Réactif limitant et bilan de matière', niveau: '2nde',
+    chapitre: 'chimie-2de', matiere: 'pc', prerequis: ['pc-equation-reaction', 'pc-quantite-matiere'] },
   { code: 'pc-quantite-matiere', libelle: 'La quantité de matière : mole et masse molaire', niveau: '2nde',
     chapitre: 'chimie-2de', matiere: 'pc', prerequis: [] }
 ];
