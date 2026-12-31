@@ -275,5 +275,7 @@ MathsExos.catalogue = [
 
   /* --- Physique-chimie (2nde) : mouvement et interactions ---------------- */
   { code: 'pc-relativite-mouvement', libelle: 'La relativité du mouvement', niveau: '2nde',
-    chapitre: 'mouvement-2de', matiere: 'pc', prerequis: [] }
+    chapitre: 'mouvement-2de', matiere: 'pc', prerequis: [] },
+  { code: 'pc-caracteristiques-mouvement', libelle: 'Décrire un mouvement : trajectoire et vitesse', niveau: '2nde',
+    chapitre: 'mouvement-2de', matiere: 'pc', prerequis: ['pc-relativite-mouvement'] }
 ];
